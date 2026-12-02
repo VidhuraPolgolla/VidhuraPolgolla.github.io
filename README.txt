@@ -1,6 +1,8 @@
-ENGINEERING PORTFOLIO V2.3 — VIDHURA POLGOLLA
+ENGINEERING PORTFOLIO V2.4 — VIDHURA POLGOLLA
 
 Open index.html after extracting the complete ZIP. Keep images/ and models/ intact.
+
+V2.4: Corrected the cream filling case study to describe the timing-dependent original control, shared SSR sensor input, relocated second sensor, and eight-bottle release/fill sequence. Added the original operation clip in compressed MP4 format and a functional sequence diagram. Video loads on demand; hosted offline cache excludes the video. Publish only with company permission.
 
 V2.3: Added the cream filling line synchronization case study, two original photographs, recruiter links and reported before/after performance. Weekly Kaizen recognition distinguished from LABSA’s then-record score. No new CAD files.
 
@@ -12,4 +14,4 @@ HOSTING: Back up repository, replace old files with contents of ZIP at repositor
 
 CONTENT: projects.js contains project copy. v2-data.js contains roles and statuses. cad-data.js maps original assemblies. Original CV and galleries preserved. Do not add unapproved projects or metrics.
 
-TESTS: V2.3 JavaScript syntax, project references and asset paths checked. Live GitHub Pages deployment and WebGL2 rendering not verified in this revision.
+TESTS: V2.4 JavaScript syntax, project references, video encoding and asset paths checked. Live GitHub Pages deployment and WebGL2 rendering not verified in this revision.

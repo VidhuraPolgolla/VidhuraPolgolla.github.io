@@ -414,7 +414,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
   </section>
 
   <section id="skills" class="shell"><div class="sec-head"><h2>Technical competencies</h2><p>Engineering capabilities connected to project evidence.</p></div><div class="v2-skillgrid" id="skillGrid"></div></section>
-  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V2.3</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
+  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V2.4</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
   <section id="contact">
     <div class="shell">
       <div class="sec-head"><h2>Get in touch</h2>
@@ -436,7 +436,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 <footer>
   <div class="foot">
     <div>Vidhura Polgolla, Mechanical &amp; Manufacturing Engineering, University of Ruhuna</div>
-    <div>Dambulla, Sri Lanka · Portfolio V2.3</div>
+    <div>Dambulla, Sri Lanka · Portfolio V2.4</div>
   </div>
 </footer>
 
@@ -601,12 +601,12 @@ function openProject(id){
     `<div class="met"><b class="num">${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')+`</div>` : '';
 
   const vl = (VID[p.id]||[]).filter(v=>v&&v[0]);
-  const vids = vl.length ? `<div class="vids">`+vl.map(v=>{
+  const vids = vl.length ? `<div class="vids"><h3 style="margin:0 0 12px">Project video</h3>`+vl.map(v=>{
     const src = String(v[0]).trim(), cap = v[1]||'';
     const isFile = /\.(mp4|webm|mov)$/i.test(src);
     const id2 = isFile ? null : ytId(src);
     const player = isFile
-      ? `<video controls playsinline preload="metadata" src="${esc(src)}"></video>`
+      ? `<video controls playsinline preload="none"${p.id==='creamline'?' poster="images/cream-line.webp"':''} src="${esc(src)}"></video>`
       : id2 ? `<iframe src="https://www.youtube.com/embed/${esc(id2)}?rel=0" allowfullscreen
                  title="${esc(cap||p.title)}" loading="lazy"></iframe>`
             : `<div class="vbad">Could not read this video link. Paste the full YouTube link.</div>`;
@@ -639,7 +639,7 @@ function openProject(id){
        <div class="dcap">${esc(p.hero.cap||'')}</div>`:''}
     ${mets}${['cartesian','boxmachine'].includes(p.id)?`<div class="v2-actions v2-related"><a class="v2-btn primary" href="lab.html?tab=cad&project=${esc(p.id)}">Explore actual 3D assembly →</a></div>`:''}${gal}${vids}
     <div class="dcols">
-      <div><details class="project-details" ${['cartesian','creamline'].includes(p.id)?'open':''}><summary>Technical details</summary>${blocks(p.sections,'dsec')}${res}${p.note?`<div class="note">${esc(p.note)}</div>`:''}</details></div>
+      <div><details class="project-details" ${p.id==='cartesian'?'open':''}><summary>Technical details</summary>${blocks(p.sections,'dsec')}${res}${p.note?`<div class="note">${esc(p.note)}</div>`:''}</details></div>
       <div class="side">
         ${(p.tools||[]).length?`<h4>Tools &amp; technologies</h4>
           <div class="chips">${p.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}

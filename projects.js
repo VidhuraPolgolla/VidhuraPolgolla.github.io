@@ -27,11 +27,11 @@ const PROJECTS = [
   "nav": "Cream line synchronization",
   "tag": "Industry · Kaizen",
   "title": "Cream Filling Line Synchronization & Optimization",
-  "sub": "SSR-based synchronization of existing PLC systems",
+  "sub": "Bottle-count-based control using existing PLCs",
   "meta": [
     [
       "Role",
-      "Fault diagnosis & control signal integration"
+      "Fault diagnosis, sensor integration & conveyor logic"
     ],
     [
       "Company",
@@ -42,7 +42,7 @@ const PROJECTS = [
       "2025"
     ]
   ],
-  "lead": "Resolved a recurring bottle-count mismatch that had affected the cream filling line for approximately one year by synchronizing both PLCs with a shared sensor signal.",
+  "lead": "Resolved a year-long synchronization issue and enabled higher line speeds by replacing timing-dependent coordination with bottle-count-based control.",
   "metrics": [
     [
       "~1 year",
@@ -73,26 +73,28 @@ const PROJECTS = [
     {
       "h": "The problem",
       "p": [
-        "Filling occasionally started before all required bottles reached the nozzles. Operators had to monitor the line continuously, stop the machine when a bottle was missing, move bottles back before the counting sensors and reset the machine."
+        "The conveyor and filling machine operated independently using time-based control. Filling could start with bottles missing, forcing operators to stop, reposition bottles and reset the machine. Increasing speed made synchronization difficult."
       ]
     },
     {
       "h": "Root cause",
       "p": [
-        "Two separate counting sensors supplied the IDEC and Haiwell PLCs. Timing differences could cause the PLC counts to disagree when the bottles were gripped for filling."
+        "Separate counting sensors could produce different counts in the IDEC and Haiwell PLCs, causing a mismatch at the filling station."
       ]
     },
     {
       "h": "My solution",
-      "p": [
-        "Used a solid-state relay (SSR) to distribute the signal from one counting sensor to both PLCs, giving both controllers the same counting input."
+      "l": [
+        "Shared one counting sensor signal between both PLCs using a solid-state relay (SSR).",
+        "Relocated the second sensor and modified the conveyor logic to release bottles toward the filling station only when eight were available.",
+        "Triggered filling when the eighth bottle arrived, coordinating the conveyor and filling machine by bottle count rather than fixed timing."
       ]
     }
   ],
   "results": [
-    "Resolved the longstanding bottle-count synchronization issue.",
-    "Reported operating rate increased from 24 to 27.5 bottles/min (+14.6%). A rate of 34 bottles/min was tested, not claimed as the sustained operating rate.",
-    "Achieved the highest Kaizen score for that week."
+    "Resolved the recurring synchronization issue and enabled speed adjustments without the previous timing mismatch.",
+    "Operating rate increased from 24 to 27.5 bottles/min (+14.6%); 34 bottles/min was tested.",
+    "Highest Kaizen score for the week."
   ],
   "tools": [
     "IDEC PLC",
@@ -106,6 +108,11 @@ const PROJECTS = [
     {
       "src": "images/cream-counting-sensor.webp",
       "cap": "Bottle-counting sensor on the conveyor"
+    },
+    {
+      "src": "images/cream-control-sequence.svg",
+      "cap": "Functional control sequence based on the implemented solution (not an electrical wiring diagram).",
+      "diagram": true
     }
   ]
 },

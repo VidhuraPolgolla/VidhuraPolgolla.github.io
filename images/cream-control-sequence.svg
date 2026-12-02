@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Before and after functional control sequence">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#546a7a"/></marker></defs>
+<rect width="960" height="560" fill="#f5f8fb" rx="16"/>
+<g font-family="Arial,sans-serif" fill="#243442">
+<text x="32" y="42" font-size="26" font-weight="bold">Control sequence improvement</text><text x="32" y="67" font-size="15" fill="#546a7a">Cream filling line | Functional overview</text>
+<rect x="30" y="90" width="900" height="145" rx="12" fill="#fff" stroke="#cbd5df"/>
+<text x="50" y="120" font-size="19" font-weight="bold" fill="#ac4e42">BEFORE · Timing-dependent control</text>
+<g font-size="16" text-anchor="middle"><rect x="50" y="140" width="240" height="68" rx="7" fill="#f0f3f6"/><text x="170" y="168">Independent sensors</text><text x="170" y="190">and PLC counters</text><rect x="360" y="140" width="240" height="68" rx="7" fill="#f0f3f6"/><text x="480" y="168">Time-based</text><text x="480" y="190">coordination</text><rect x="670" y="140" width="240" height="68" rx="7" fill="#fae8e4"/><text x="790" y="168">Count mismatch</text><text x="790" y="190">Missing bottles</text></g>
+<g fill="none" stroke="#546a7a" stroke-width="2.5" marker-end="url(#a)"><path d="M300 174H350"/><path d="M610 174H660"/></g>
+<rect x="30" y="253" width="900" height="252" rx="12" fill="#fff" stroke="#b9d4df"/>
+<text x="50" y="285" font-size="19" font-weight="bold" fill="#0879a5">AFTER · Bottle-count-based control</text>
+<g font-size="16" text-anchor="middle"><rect x="50" y="306" width="410" height="66" rx="7" fill="#e3f2fa"/><text x="255" y="332">Shared counting sensor + SSR</text><text x="255" y="354">Common input to both PLCs</text><rect x="500" y="306" width="410" height="66" rx="7" fill="#e3f2fa"/><text x="705" y="332">Second sensor relocated</text><text x="705" y="354">Updated conveyor logic</text>
+<rect x="50" y="410" width="240" height="67" rx="7" fill="#e4f3eb"/><text x="170" y="437">8 bottles available</text><text x="170" y="459">Release batch</text><rect x="360" y="410" width="240" height="67" rx="7" fill="#e4f3eb"/><text x="480" y="437">8th bottle arrives</text><text x="480" y="459">Trigger filling</text><rect x="670" y="410" width="240" height="67" rx="7" fill="#e4f3eb"/><text x="790" y="437">Synchronized line</text><text x="790" y="459">Adjustable speed</text></g>
+<g fill="none" stroke="#546a7a" stroke-width="2.5" marker-end="url(#a)"><path d="M255 373V388H480V403"/><path d="M705 373V394H170V403"/><path d="M300 444H350"/><path d="M610 444H660"/></g>
+<text x="32" y="536" font-size="14" fill="#546a7a">Functional illustration only. Not a wiring diagram or complete PLC program.</text></g></svg>

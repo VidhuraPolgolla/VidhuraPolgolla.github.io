@@ -34,6 +34,10 @@
 
 const VIDEOS = {
 
+  creamline: [
+    ["videos/cream-line-operation.mp4", "Actual cream filling line in operation"],
+  ],
+
   // 1. Automated Glove Pin-Hole Detection Machine
   glove: [
     ["https://youtu.be/sUWKrGSTWQY", "Marketing video"],
