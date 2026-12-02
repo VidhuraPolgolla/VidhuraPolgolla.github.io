@@ -1,0 +1,16 @@
+{
+  "name": "Vidhura Polgolla | Engineering Portfolio",
+  "short_name": "VP Portfolio",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14181c",
+  "theme_color": "#14181c",
+  "icons": [
+    {
+      "src": "images/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

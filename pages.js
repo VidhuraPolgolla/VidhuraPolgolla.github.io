@@ -28,13 +28,13 @@ const PAGES = [
   id: "about",
   nav: "About",
   title: "About me",
-  sub: "Mechanical and manufacturing engineer, focused on automation",
-  lead: "I design machines that solve a specific production problem, and I like the part where a drawing turns into something running on a factory floor.",
+  sub: "Mechanical and manufacturing engineer | Design, automation and manufacturing",
+  lead: "I develop practical engineering solutions by combining mechanical design, industrial automation and manufacturing improvement.",
   blocks: [
 
     { h: "Who I am", p: [
-      "I am a Mechanical and Manufacturing Engineering graduate of the University of Ruhuna. My work sits where mechanical design meets control: machine design, PLC and HMI programming, instrumentation and process improvement.",
-      "Most of what I have built came from real production environments. Two internships in FMCG manufacturing taught me that a design is only as good as the operator's ability to run it at three in the morning, and that a clever mechanism nobody can maintain is not a solution.",
+      "Mechanical and Manufacturing Engineering graduate, University of Ruhuna. Focused on machine design, automation, instrumentation and manufacturing improvement.",
+      "Industrial experience through two FMCG manufacturing internships.",
     ]},
 
     { h: "What I work on", chips: [

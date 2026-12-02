@@ -1,89 +1,13 @@
-VIDHURA POLGOLLA - PORTFOLIO WEBSITE
-====================================
+ENGINEERING PORTFOLIO V2.2 — VIDHURA POLGOLLA
 
-FILES
------
-index.html     The website. You only edit this for contact details.
-projects.js    All your projects. Edit to add or change a project.
-pages.js       The About page content.
-videos.js      Videos for each project.
-images/        All photos, CAD screenshots and diagrams.
-               Includes logo.png, favicon.png, portrait.jpg
-               and share-preview.jpg.
-Vidhura_Polgolla_CV.pdf   The CV the download buttons open.
+Open index.html after extracting the complete ZIP. Keep images/ and models/ intact.
 
-Upload ALL of these to your GitHub repository, keeping the
-images folder as a folder.
+V2.2: Evidence Vault and Interview Studio removed. Existing project galleries and CV retained. Engineering Lab contains CAD Studio, Toolbox and Impact Dashboard. Recruiter mode remains. Cartesian Automated Sorting System is described as a low-cost DIY freelance client design; no new performance or cost figures claimed.
 
+CAD STUDIO: Select either original Cartesian sorting assembly or Double-Feeding Corrugated Box Forming Machine. Both project pages link directly to their own model. Click Load interactive 3D model. Requires WebGL2 and sufficient graphics memory. Original renders remain available if the model cannot load. Original GLB bytes preserved as base64 script chunks, each below 10 MB; this supports local file use and avoids GitHub's 100 MiB single-file limit. Box model is 101 MiB and loads only on request. Lighting is simplified; component names are original export names. Exploded view is a visual separation, not a motion simulation.
 
-ADD A PROJECT
--------------
-1. Upload the photos into the images folder on GitHub.
-2. Edit projects.js, copy an existing block from { to },
-   paste it, change the text.
-3. Commit changes.
+HOSTING: Back up repository, replace old files with contents of ZIP at repository root. GitHub Desktop or Git recommended for large files. No backend needed. CAD geometry is public and recoverable from chunk files; publish only with permission. Local files work without internet except external media. Service worker retains core site and caches model chunks on demand. Hosted service worker and graphics compatibility should be verified on target device.
 
-The new project appears in the grid, and its category
-automatically appears as a filter button.
+CONTENT: projects.js contains project copy. v2-data.js contains roles and statuses. cad-data.js maps original assemblies. Original CV and galleries preserved. Do not add unapproved projects or metrics.
 
-
-CHANGE THE ABOUT PAGE
----------------------
-Edit pages.js.
-Blocks with chips appear in the right column.
-Everything else appears in the left column.
-
-
-UPDATE YOUR CV
---------------
-Replace Vidhura_Polgolla_CV.pdf with your new CV, keeping
-exactly the same file name. Both download buttons then point
-at the new one.
-
-
-CHANGE HOW THE LINK LOOKS WHEN SHARED
--------------------------------------
-The picture and text that LinkedIn and WhatsApp show come
-from images/share-preview.jpg and the og: lines near the top
-of index.html.
-
-If your web address ever changes, update the two lines in
-index.html that contain vidhurapolgolla.github.io.
-
-LinkedIn caches previews. After changing them, paste your
-link into LinkedIn's Post Inspector to refresh it.
-
-
-CHANGE YOUR PHOTO OR LOGO
--------------------------
-Replace images/portrait.jpg with a new photo of the same
-shape (taller than wide). Replace images/logo.png to change
-the logo in the top bar. Keep the same file names.
-
-
-CHANGE CONTACT DETAILS
-----------------------
-Open index.html and look for
-    EDIT YOUR CONTACT DETAILS HERE
-near the start of the script. Change the four lines there.
-
-
-ADD A VIDEO
------------
-Edit videos.js and follow the instructions at the top.
-Paste the whole YouTube link.
-
-
-NOTES
------
-Fonts load from Google Fonts, so the site looks its best
-online. Offline it falls back to a system font and still
-works.
-
-YouTube videos need internet. For an interview with no WiFi,
-put an mp4 file next to index.html and write its file name in
-videos.js instead of the link.
-
-If the site goes blank after you edit a file, you have lost a
-comma, quote mark or bracket. On GitHub open the file, click
-History, and revert to the last working version.
+TESTS: Both source GLB SHA-256 hashes reproduced from chunks. JavaScript syntax checks passed. Chromium inline-asset tests passed for 11 cards, freelance filter, low-cost DIY description, CAD links, two-model selector and three Lab tabs. WebGL2 unavailable in test environment; live rendering and hosted offline behavior not verified.

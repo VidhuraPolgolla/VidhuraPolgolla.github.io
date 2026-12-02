@@ -37,7 +37,7 @@ const PROJECTS = [
   lead: "An automated leak tester that replaces manual glove inspection with a repeatable pressure-decay measurement, built modular so a vision stage can be added later.",
   metrics: [
     ["4", "stations tested in parallel"],
-    ["0.001 psi", "measurement accuracy"],
+    ["0.001 psi", "stated measurement requirement"],
     ["Modbus", "station communication"],
     ["Real time", "HMI pressure monitoring"],
   ],
@@ -57,7 +57,7 @@ const PROJECTS = [
       "Contributed to fabrication, assembly and commissioning",
     ]},
     { h: "Control architecture", p: [
-      "Four control architectures were compared. A fully PLC-based system needed expensive analog input modules. A fully microcontroller-based system gave up monitoring maturity. The selected hybrid puts sensing, sequencing and the accept or reject decision on the STM32, while the PLC layer handles HMI integration and monitoring. That removed the analog module from the bill of materials without giving up industrial-grade control."
+      "Four control architectures were compared. A fully PLC-based system needed expensive analog input modules. A fully microcontroller-based system gave up monitoring maturity. The design-stage hybrid architecture allocated sensing, sequencing and accept/reject logic to the STM32, with a PLC layer proposed for monitoring and HMI integration. The final pilot controller configuration should be confirmed against the as-built documentation."
     ]},
   ],
   results: [
@@ -92,9 +92,9 @@ const PROJECTS = [
   ],
   lead: "A dedicated case erector that forms two preset box sizes from a dual magazine, designed to replace a shared six-axis robot arm that had become the bottleneck across two packing lines.",
   metrics: [
-    ["Under 10 s", "cycle time, down from 25 s"],
+    ["10 s", "design cycle target; existing ~25 s"],
     ["USD 13.9k", "total bill of materials"],
-    ["59", "minimum factor of safety"],
+    ["59", "frame FEA factor of safety"],
     ["4", "concepts evaluated"],
   ],
   hero: { src: "images/box-cad-main.jpg", cap: "Rendered CAD model of the complete machine", diagram: true },
@@ -123,7 +123,7 @@ const PROJECTS = [
     ]},
   ],
   results: [
-    "Gantry kinematics: controlled forward stroke at 1 m/s, rapid return at 2 m/s and 4 m/s², meeting the 10-second cycle",
+    "Gantry kinematics: controlled forward stroke at 1 m/s, rapid return at 2 m/s and 4 m/s², supporting the 10-second design target",
     "MJ50 linear rail: 67.36 N linear force, 4.16 Nm at the drive pulley with a 3.0 safety factor, 1091 rpm, resolved to 2182 RPM and 2.08 Nm through a 1:2 gearbox",
     "Side-drive conveyor: 122.64 N drive force, 1.84 Nm shaft torque, 128 rpm, 30.82 W, 1:10 gear head",
     "Inner flap cylinder solved in Linkage v3.16, giving a 100 mm arm, 16 mm bore and 60 mm stroke",
@@ -142,6 +142,55 @@ const PROJECTS = [
     { src: "images/box-fea-displacement.jpg", cap: "Structural FEA, displacement plot", diagram: true },
     { src: "images/box-fea-safety.jpg",       cap: "Structural FEA, factor of safety plot", diagram: true },
   ],
+},
+
+{
+  "id": "cartesian",
+  "nav": "Cartesian sorting system",
+  "tag": "Freelance Client Project",
+  "title": "Cartesian Automated Sorting System",
+  "sub": "Low-cost DIY · Rack-based material handling & weight-based sorting",
+  "meta": [
+    [
+      "Role",
+      "Mechanical design & 3D modelling"
+    ],
+    [
+      "Status",
+      "Design completed"
+    ]
+  ],
+  "lead": "A low-cost DIY Cartesian sorting system designed for a freelance client, integrating horizontal and vertical positioning with a rack and weighing station.",
+  "metrics": [],
+  "hero": {
+    "src": "images/cartesian-render-1.webp",
+    "cap": "Original CAD render — rack and positioning mechanism",
+    "diagram": true
+  },
+  "sections": [
+    {
+      "h": "Design features",
+      "l": [
+        "Horizontal and vertical lead-screw positioning",
+        "Rack-based storage and material transfer",
+        "Dedicated weighing station and transfer mechanism"
+      ]
+    }
+  ],
+  "results": [],
+  "tools": [
+    "SolidWorks",
+    "Mechanical design",
+    "3D modelling",
+    "Cartesian mechanisms"
+  ],
+  "gallery": [
+    {
+      "src": "images/cartesian-render-2.webp",
+      "cap": "Original CAD render — carriage aligned with the weighing station",
+      "diagram": true
+    }
+  ]
 },
 
 {
@@ -229,7 +278,7 @@ const PROJECTS = [
     "Manual intervention eliminated from the transfer process",
     "Selected as the highest-scoring project in the Engineering Department Kaizen Team Competition",
   ],
-  tools: ["Mitsubishi FX5U-32M PLC", "GOT1000 HMI", "GX Works2", "GT Designer",
+  tools: ["Mitsubishi FX5U-32M PLC", "GOT1000 HMI", "Mitsubishi PLC programming", "GT Designer",
           "Endress+Hauser Promass F 500", "Pneumatic diaphragm pump", "Safety interlocks", "Panel wiring"],
   note: "",
   gallery: [
@@ -248,7 +297,7 @@ const PROJECTS = [
     ["Role", "Design and implementation"],
     ["Company", "Hemas Consumer Brands, Sri Lanka"],
     ["Line", "Shampoo filling, about 120 bottles per minute"],
-    ["Period", "Jul – Aug 2025"],
+    ["Period", "2025"],
   ],
   lead: "Removed manual reed-switch repositioning from every product changeover on a high-speed filling line, using a bypass switching system that needed no change to the PLC program.",
   metrics: [
@@ -298,7 +347,7 @@ const PROJECTS = [
   ],
   lead: "An end-to-end automation concept for a food production line, covering every stage from pastry sheet preparation through to final packing.",
   metrics: [
-    ["Full line", "process automated"],
+    ["Full line", "automation sequence simulated"],
     ["AC16SOT/P", "Haiwell PLC selected"],
   ],
   hero: { src: "images/rolls-layout.jpg", cap: "Process layout across the full line" },
@@ -471,5 +520,6 @@ const PROJECTS = [
     { src: "images/hopper-cad.jpg", cap: "Proposed hopper CAD model", diagram: true },
   ],
 },
+
 
 ];
