@@ -1,6 +1,8 @@
-ENGINEERING PORTFOLIO V2.2 — VIDHURA POLGOLLA
+ENGINEERING PORTFOLIO V2.3 — VIDHURA POLGOLLA
 
 Open index.html after extracting the complete ZIP. Keep images/ and models/ intact.
+
+V2.3: Added the cream filling line synchronization case study, two original photographs, recruiter links and reported before/after performance. Weekly Kaizen recognition distinguished from LABSA’s then-record score. No new CAD files.
 
 V2.2: Evidence Vault and Interview Studio removed. Existing project galleries and CV retained. Engineering Lab contains CAD Studio, Toolbox and Impact Dashboard. Recruiter mode remains. Cartesian Automated Sorting System is described as a low-cost DIY freelance client design; no new performance or cost figures claimed.
 
@@ -10,4 +12,4 @@ HOSTING: Back up repository, replace old files with contents of ZIP at repositor
 
 CONTENT: projects.js contains project copy. v2-data.js contains roles and statuses. cad-data.js maps original assemblies. Original CV and galleries preserved. Do not add unapproved projects or metrics.
 
-TESTS: Both source GLB SHA-256 hashes reproduced from chunks. JavaScript syntax checks passed. Chromium inline-asset tests passed for 11 cards, freelance filter, low-cost DIY description, CAD links, two-model selector and three Lab tabs. WebGL2 unavailable in test environment; live rendering and hosted offline behavior not verified.
+TESTS: V2.3 JavaScript syntax, project references and asset paths checked. Live GitHub Pages deployment and WebGL2 rendering not verified in this revision.

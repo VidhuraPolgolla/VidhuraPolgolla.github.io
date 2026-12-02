@@ -23,6 +23,94 @@
 const PROJECTS = [
 
 {
+  "id": "creamline",
+  "nav": "Cream line synchronization",
+  "tag": "Industry · Kaizen",
+  "title": "Cream Filling Line Synchronization & Optimization",
+  "sub": "SSR-based synchronization of existing PLC systems",
+  "meta": [
+    [
+      "Role",
+      "Fault diagnosis & control signal integration"
+    ],
+    [
+      "Company",
+      "Hemas Consumer Brands, Sri Lanka"
+    ],
+    [
+      "Period",
+      "2025"
+    ]
+  ],
+  "lead": "Resolved a recurring bottle-count mismatch that had affected the cream filling line for approximately one year by synchronizing both PLCs with a shared sensor signal.",
+  "metrics": [
+    [
+      "~1 year",
+      "Recurring issue resolved"
+    ],
+    [
+      "14.6%",
+      "Reported operating rate improvement"
+    ],
+    [
+      "27.5",
+      "Bottles/min improved operating rate"
+    ],
+    [
+      "34",
+      "Bottles/min tested rate"
+    ],
+    [
+      "1st",
+      "Weekly Kaizen score"
+    ]
+  ],
+  "hero": {
+    "src": "images/cream-line.webp",
+    "cap": "Cream filling line and bottle conveyor"
+  },
+  "sections": [
+    {
+      "h": "The problem",
+      "p": [
+        "Filling occasionally started before all required bottles reached the nozzles. Operators had to monitor the line continuously, stop the machine when a bottle was missing, move bottles back before the counting sensors and reset the machine."
+      ]
+    },
+    {
+      "h": "Root cause",
+      "p": [
+        "Two separate counting sensors supplied the IDEC and Haiwell PLCs. Timing differences could cause the PLC counts to disagree when the bottles were gripped for filling."
+      ]
+    },
+    {
+      "h": "My solution",
+      "p": [
+        "Used a solid-state relay (SSR) to distribute the signal from one counting sensor to both PLCs, giving both controllers the same counting input."
+      ]
+    }
+  ],
+  "results": [
+    "Resolved the longstanding bottle-count synchronization issue.",
+    "Reported operating rate increased from 24 to 27.5 bottles/min (+14.6%). A rate of 34 bottles/min was tested, not claimed as the sustained operating rate.",
+    "Achieved the highest Kaizen score for that week."
+  ],
+  "tools": [
+    "IDEC PLC",
+    "Haiwell PLC",
+    "Solid-state relay (SSR)",
+    "Counting sensor",
+    "Fault diagnosis",
+    "Kaizen"
+  ],
+  "gallery": [
+    {
+      "src": "images/cream-counting-sensor.webp",
+      "cap": "Bottle-counting sensor on the conveyor"
+    }
+  ]
+},
+
+{
   id: "glove",
   nav: "Glove pin-hole tester",
   tag: "Capstone",
@@ -255,7 +343,7 @@ const PROJECTS = [
     ["99%+", "dosing accuracy per batch"],
     ["1.2 to 0.8", "scrap factor"],
     ["LKR 1.2M", "estimated annual saving"],
-    ["1st", "in the Kaizen competition"],
+    ["Record", "Kaizen score at the time"],
   ],
   hero: { src: "images/labsa-hmi.jpg", cap: "The HMI built for dosing control and monitoring" },
   sections: [
@@ -276,7 +364,7 @@ const PROJECTS = [
     "Estimated annual cost saving of LKR 1.2 million",
     "Batch-wise LABSA consumption now logged and traceable",
     "Manual intervention eliminated from the transfer process",
-    "Selected as the highest-scoring project in the Engineering Department Kaizen Team Competition",
+    "Achieved the highest Kaizen score recorded at the time; this record was surpassed later in 2025.",
   ],
   tools: ["Mitsubishi FX5U-32M PLC", "GOT1000 HMI", "Mitsubishi PLC programming", "GT Designer",
           "Endress+Hauser Promass F 500", "Pneumatic diaphragm pump", "Safety interlocks", "Panel wiring"],

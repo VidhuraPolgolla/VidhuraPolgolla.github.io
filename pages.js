@@ -80,7 +80,8 @@ const PAGES = [
       "CAD Vortex SOLIDWORKS Competition 2026, Champions",
       "Auto Mech PLC Competition 2026, Champions",
       "Lean Six Sigma Yellow Belt Certification, MF Treinamentos",
-      "Highest-scoring project, Engineering Department Kaizen Team Competition, Hemas 2025",
+      "Highest weekly Kaizen score, cream filling line synchronization, Hemas 2025",
+      "LABSA automation: record Kaizen score at the time, later surpassed in 2025",
     ]},
 
     { h: "Outside the workshop", l: [
