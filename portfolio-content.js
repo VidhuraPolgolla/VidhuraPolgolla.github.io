@@ -1,6 +1,61 @@
-/* Managed by Project Manager. */
 const PORTFOLIO_CONTENT = {
   "projects": [
+    {
+      "id": "project-mx9hpyyb",
+      "visibility": "Published",
+      "featured": true,
+      "title": "Test",
+      "nav": "Test",
+      "tag": "Industrial",
+      "sub": "fdszfddfsz",
+      "lead": "dzsfzsfsfdsfs\nzfsfdsfsdzf\nszf\ndfszfsdf",
+      "meta": [
+        [
+          "fsfzdf",
+          "11"
+        ],
+        [
+          "sfzfedfz",
+          "12"
+        ]
+      ],
+      "metrics": [
+        [
+          "12.5",
+          "LKR"
+        ]
+      ],
+      "sections": [],
+      "results": [],
+      "tools": [],
+      "gallery": [
+        {
+          "src": "images/project-mx9hpyyb-1796419469245-jz3f8-caps-png.webp",
+          "cap": "xvdsfs dfaedf ",
+          "diagram": false
+        },
+        {
+          "src": "images/project-mx9hpyyb-1796419469465-bi2f2-caps-wt.webp",
+          "cap": "dszf dsf fzs fs",
+          "diagram": false
+        },
+        {
+          "src": "images/project-mx9hpyyb-1796419469629-ul0rl-gemini-generated-image-1qvryj1qvryj1qvr.webp",
+          "cap": "fzd sf zdsf sz ",
+          "diagram": false
+        },
+        {
+          "src": "images/project-mx9hpyyb-1796419524424-27ko1-mme-png2.webp",
+          "cap": "sDFe sfs ",
+          "diagram": true
+        }
+      ],
+      "hero": {
+        "src": "images/project-mx9hpyyb-1796419447271-md8ah-caps-black.webp",
+        "cap": "Hklacs dadaas",
+        "diagram": false
+      }
+    },
     {
       "id": "creamline",
       "nav": "Cream line synchronization",
@@ -93,7 +148,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Functional control sequence based on the implemented solution (not an electrical wiring diagram).",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "glove",
@@ -214,7 +271,9 @@ const PORTFOLIO_CONTENT = {
           "src": "images/glove-team.jpg",
           "cap": "The project team with our supervisor"
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "boxmachine",
@@ -359,7 +418,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Structural FEA, factor of safety plot",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "cartesian",
@@ -407,7 +468,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Original CAD render — carriage aligned with the weighing station",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "sorting",
@@ -494,7 +557,9 @@ const PORTFOLIO_CONTENT = {
           "src": "images/sorting-team.jpg",
           "cap": "The team at the exhibition"
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "labsa",
@@ -589,7 +654,9 @@ const PORTFOLIO_CONTENT = {
           "src": "images/labsa-flowmeter.jpg",
           "cap": "The installed Coriolis flow meter"
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "changeover",
@@ -676,7 +743,9 @@ const PORTFOLIO_CONTENT = {
           "src": "images/changeover-wiring.jpg",
           "cap": "Wiring and selector switch installation"
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "rolls",
@@ -755,7 +824,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Electro-pneumatic circuit diagram",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "sprinkler",
@@ -825,7 +896,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "SolidWorks model of the plate assembly",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "stacking",
@@ -899,7 +972,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Top view",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "airtrap",
@@ -980,7 +1055,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Top view without the motor",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     },
     {
       "id": "hopper",
@@ -1044,7 +1121,9 @@ const PORTFOLIO_CONTENT = {
           "cap": "Proposed hopper CAD model",
           "diagram": true
         }
-      ]
+      ],
+      "visibility": "Published",
+      "featured": false
     }
   ],
   "info": {
@@ -1160,6 +1239,13 @@ const PORTFOLIO_CONTENT = {
         "Process Improvement"
       ],
       "type": "Industrial"
+    },
+    "project-mx9hpyyb": {
+      "status": "sfzdfsfd",
+      "disc": [
+        "Automation"
+      ],
+      "type": "Industrial"
     }
   },
   "videos": {
@@ -1183,7 +1269,9 @@ const PORTFOLIO_CONTENT = {
     "sprinkler": [],
     "stacking": [],
     "airtrap": [],
-    "hopper": []
+    "hopper": [],
+    "cartesian": [],
+    "project-mx9hpyyb": []
   },
   "pages": [
     {
@@ -1312,27 +1400,6 @@ const PORTFOLIO_CONTENT = {
             "Editor 2024, Ruhuna Engineering Student Chapter of the IESL",
             "Student volunteer, Mehewara, Students' Union, Faculty of Engineering"
           ]
-        },
-        {
-          "h": "Get in touch",
-          "rows": [
-            [
-              "Phone",
-              "+94 77 208 0395"
-            ],
-            [
-              "Email",
-              "vspolgolla@icloud.com"
-            ],
-            [
-              "LinkedIn",
-              "linkedin.com/in/vidhura-polgolla"
-            ],
-            [
-              "Location",
-              "Dambulla, Sri Lanka"
-            ]
-          ]
         }
       ]
     }
@@ -1364,6 +1431,14 @@ const PORTFOLIO_CONTENT = {
     ]
   ],
   "profile": {
+    "name": "Vidhura Polgolla",
+    "title": "Mechanical & Manufacturing Engineer",
+    "footer": "Vidhura Polgolla, Mechanical & Manufacturing Engineering, University of Ruhuna",
+    "footerLocation": "Dambulla, Sri Lanka",
+    "heroProjects": [
+      "glove",
+      "boxmachine"
+    ],
     "headline": "Practical engineering for modern manufacturing.",
     "summary": "Mechanical design · Industrial automation · Manufacturing improvement.",
     "available": true,
@@ -1380,6 +1455,192 @@ const PORTFOLIO_CONTENT = {
         "2",
         "CAD & PLC competition championships"
       ]
-    ]
-  }
+    ],
+    "availabilityText": "Open to engineering opportunities",
+    "contactNote": "Available now for design, automation, production and maintenance engineering roles, in Sri Lanka or abroad."
+  },
+  "settings": {
+    "sections": [
+      {
+        "id": "hero",
+        "visible": true
+      },
+      {
+        "id": "stats",
+        "visible": true
+      },
+      {
+        "id": "work",
+        "visible": true
+      },
+      {
+        "id": "about",
+        "visible": true
+      },
+      {
+        "id": "career",
+        "visible": true
+      },
+      {
+        "id": "skills",
+        "visible": true
+      },
+      {
+        "id": "lab",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "visible": true
+      }
+    ],
+    "theme": "light",
+    "themeSwitch": true,
+    "seo": {
+      "title": "Vidhura Polgolla, Mechanical & Manufacturing Engineer",
+      "description": "Machine design, PLC and HMI control, and industrial automation projects by Vidhura Polgolla.",
+      "shareTitle": "Vidhura Polgolla, Mechanical & Manufacturing Engineer",
+      "shareDescription": "Machine design, PLC and HMI control, industrial instrumentation and process improvement. Projects from university capstone work to live FMCG production lines.",
+      "url": "https://vidhurapolgolla.github.io/",
+      "image": "images/share-preview.jpg"
+    },
+    "competencies": [
+      [
+        "Mechanical design",
+        "CAD assemblies, mechanism design, sizing and FEA.",
+        [
+          "cartesian",
+          "boxmachine",
+          "sprinkler"
+        ]
+      ],
+      [
+        "Industrial automation",
+        "PLC/HMI development, sensors, pneumatic controls and instrumentation.",
+        [
+          "creamline",
+          "labsa",
+          "sorting",
+          "rolls"
+        ]
+      ],
+      [
+        "Embedded systems",
+        "STM32, PCB design and pressure measurement.",
+        [
+          "glove"
+        ]
+      ],
+      [
+        "Manufacturing & maintenance",
+        "Process improvement, troubleshooting and reliability practices from FMCG internships.",
+        [
+          "creamline",
+          "changeover",
+          "labsa",
+          "hopper"
+        ]
+      ],
+      [
+        "Leadership & communication",
+        "Team collaboration, engineering competitions and REF Media leadership.",
+        [
+          "sorting",
+          "glove"
+        ]
+      ]
+    ],
+    "impact": {
+      "cards": [
+        [
+          "creamline",
+          "Cream filling · reported",
+          "14.6%",
+          "Operating rate improvement"
+        ],
+        [
+          "labsa",
+          "LABSA dosing · reported",
+          "99%+",
+          "Batch dosing accuracy"
+        ],
+        [
+          "labsa",
+          "LABSA dosing · estimate",
+          "LKR 1.2M",
+          "Estimated annual savings"
+        ],
+        [
+          "changeover",
+          "Changeover · reported",
+          "6 min",
+          "Saved per product change"
+        ]
+      ],
+      "charts": [
+        {
+          "project": "creamline",
+          "title": "Cream filling line synchronization",
+          "unit": "bottles/min",
+          "values": [
+            [
+              "Before",
+              24
+            ],
+            [
+              "Improved operating rate",
+              27.5
+            ],
+            [
+              "Tested rate only",
+              34
+            ]
+          ],
+          "note": "14.6% reported operating rate improvement. Replaced timing-dependent coordination with shared sensor counting and an eight-bottle release/fill sequence."
+        },
+        {
+          "project": "labsa",
+          "title": "LABSA scrap factor",
+          "unit": "",
+          "values": [
+            [
+              "Before",
+              1.2
+            ],
+            [
+              "After",
+              0.8
+            ]
+          ],
+          "note": "33.3% relative reduction in the reported scrap factor. No unit is specified in the source."
+        },
+        {
+          "project": "boxmachine",
+          "title": "Case erector cycle time",
+          "unit": "s",
+          "values": [
+            [
+              "Existing robot (reported)",
+              25
+            ],
+            [
+              "Proposed design target",
+              10
+            ]
+          ],
+          "note": "60% target cycle-time reduction. Not a measured production outcome."
+        }
+      ],
+      "scenario": {
+        "project": "changeover",
+        "minutes": 6,
+        "rate": 120
+      }
+    }
+  },
+  "milestones": [],
+  "cadIds": [
+    "cartesian",
+    "boxmachine"
+  ]
 };
