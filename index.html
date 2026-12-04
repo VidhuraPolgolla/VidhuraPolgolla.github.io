@@ -16,9 +16,11 @@
 <meta property="og:description" content="Machine design, PLC and HMI control, industrial instrumentation and process improvement. Projects from university capstone work to live FMCG production lines.">
 <meta property="og:url" content="https://vidhurapolgolla.github.io/">
 <meta property="og:image" content="https://vidhurapolgolla.github.io/images/share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vidhura Polgolla, Mechanical &amp; Manufacturing Engineer">
-<meta name="twitter:description" content="Machine design, PLC and HMI control, industrial instrumentation and process improvement. Projects from university capstone work to live FMCG production lines.">
+<meta name="twitter:description" content="Machine design, PLC and HMI control, industrial automation.">
 <meta name="twitter:image" content="https://vidhurapolgolla.github.io/images/share-preview.jpg">
 
 
@@ -26,6 +28,7 @@
 <script src="portfolio-content.js"></script>
 <script src="cms-defaults.js"></script>
 <script src="content-runtime.js"></script>
+<script src="theme.js"></script>
 <script src="v2-data.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 
@@ -343,7 +346,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 </style>
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="modern.css"><link rel="stylesheet" href="v4.css">
-<link rel="canonical" href="https://vidhurapolgolla.github.io/"></head>
+</head>
 <body>
 
 <header id="bar">
@@ -356,7 +359,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
       <a class="blink" href="#lab">Engineering Lab</a>
       <a class="blink" href="#contact">Contact</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Change colour theme">◐</button><button id="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"></button><button id="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
   </div>
 </header>
 
@@ -406,7 +409,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 
   <section id="career" class="shell"><div class="sec-head"><h2>Career timeline</h2><p>Professional experience and milestones.</p></div><div id="careerBody"></div></section>
   <section id="skills" class="shell"><div class="sec-head"><h2>Technical competencies</h2><p>Engineering capabilities connected to project evidence.</p></div><div class="v2-skillgrid" id="skillGrid"></div></section>
-  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V4.0</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
+  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V4.1</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
   <section id="contact">
     <div class="shell">
       <div class="sec-head"><h2>Get in touch</h2>
@@ -428,7 +431,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 <footer>
   <div class="foot">
     <div>Vidhura Polgolla, Mechanical &amp; Manufacturing Engineering, University of Ruhuna</div>
-    <div>Dambulla, Sri Lanka · Portfolio V4.0</div>
+    <div>Dambulla, Sri Lanka · Portfolio V4.1</div>
   </div>
 </footer>
 
@@ -483,7 +486,7 @@ function ytId(s){
 /* ---------------- hero ---------------- */
 function buildHero(){
   const profile=PROFILE;
-  document.querySelector(".name").textContent=profile.name;document.querySelector(".eyebrow").textContent=profile.title;document.querySelector(".mark").lastChild.textContent=profile.name.toUpperCase();document.querySelector(".foot>div:first-child").textContent=profile.footer;document.querySelector(".foot>div:last-child").textContent=profile.footerLocation+" · Portfolio V4.0";
+  document.querySelector(".name").textContent=profile.name;document.querySelector(".eyebrow").textContent=profile.title;document.querySelector(".mark").lastChild.textContent=profile.name.toUpperCase();document.querySelector(".foot>div:first-child").textContent=profile.footer;document.querySelector(".foot>div:last-child").textContent=profile.footerLocation+" · Portfolio V4.1";
   document.querySelector(".hero-role").textContent=profile.headline;document.querySelector(".hero-p").textContent=profile.summary;const status=document.querySelector(".v2-heroavailable");
   const statusText=profile.availabilityText??(profile.available?'Open to engineering opportunities':'');
   status.textContent=statusText.trim()?'● '+statusText.trim():'';status.hidden=!statusText.trim();
@@ -755,5 +758,5 @@ if (!PRJ){
   requestAnimationFrame(()=>document.getElementById('heroText').parentElement.classList.add('go'));
 }
 </script>
-<script src="theme.js"></script><script src="offline.js"></script>
+<script src="offline.js"></script>
 </body></html>
