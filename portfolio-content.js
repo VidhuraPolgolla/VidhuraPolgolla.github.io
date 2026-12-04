@@ -1426,6 +1426,10 @@ const PORTFOLIO_CONTENT = {
         "visible": true
       },
       {
+        "id": "blog",
+        "visible": false
+      },
+      {
         "id": "contact",
         "visible": true
       }
@@ -1578,5 +1582,6 @@ const PORTFOLIO_CONTENT = {
   "cadIds": [
     "cartesian",
     "boxmachine"
-  ]
+  ],
+  "blogPosts": []
 };
