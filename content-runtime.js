@@ -1,6 +1,5 @@
-/* Single source of content; generated locally by the visual manager. */
-const PROJECTS = PORTFOLIO_CONTENT.projects;
-const PROJECT_INFO = PORTFOLIO_CONTENT.info;
-const VIDEOS = PORTFOLIO_CONTENT.videos;
-const PAGES = PORTFOLIO_CONTENT.pages;
-const CONTACT = PORTFOLIO_CONTENT.contact;
+/* Managed portfolio runtime */
+const CMS={...CMS_DEFAULTS,...(PORTFOLIO_CONTENT.settings||{})};
+const PROFILE={...CMS_DEFAULTS.profileDefaults,...PORTFOLIO_CONTENT.profile};
+const PROJECTS=PORTFOLIO_CONTENT.projects.filter(p=>!p.visibility||p.visibility==='Published').sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
+const PROJECT_INFO=PORTFOLIO_CONTENT.info, VIDEOS=PORTFOLIO_CONTENT.videos, PAGES=PORTFOLIO_CONTENT.pages, CONTACT=PORTFOLIO_CONTENT.contact;
