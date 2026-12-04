@@ -406,7 +406,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
   </section>
 
   <section id="skills" class="shell"><div class="sec-head"><h2>Technical competencies</h2><p>Engineering capabilities connected to project evidence.</p></div><div class="v2-skillgrid" id="skillGrid"></div></section>
-  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V3.0</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
+  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V3.1</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
   <section id="contact">
     <div class="shell">
       <div class="sec-head"><h2>Get in touch</h2>
@@ -428,7 +428,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 <footer>
   <div class="foot">
     <div>Vidhura Polgolla, Mechanical &amp; Manufacturing Engineering, University of Ruhuna</div>
-    <div>Dambulla, Sri Lanka · Portfolio V3.0</div>
+    <div>Dambulla, Sri Lanka · Portfolio V3.1</div>
   </div>
 </footer>
 
@@ -483,12 +483,17 @@ function ytId(s){
 /* ---------------- hero ---------------- */
 function buildHero(){
   const profile=PORTFOLIO_CONTENT.profile;
-  document.querySelector(".hero-role").textContent=profile.headline;document.querySelector(".hero-p").textContent=profile.summary;document.querySelector(".v2-heroavailable").hidden=!profile.available;
-  const pics = PRJ.map(p=>p.hero).filter(Boolean);
+  document.querySelector(".hero-role").textContent=profile.headline;document.querySelector(".hero-p").textContent=profile.summary;const status=document.querySelector(".v2-heroavailable");
+  const statusText=profile.availabilityText??(profile.available?'Open to engineering opportunities':'');
+  status.textContent=statusText.trim()?'● '+statusText.trim():'';status.hidden=!statusText.trim();
+  const contactNote=document.querySelector('#contact .sec-head p');
+  contactNote.textContent=profile.contactNote??(profile.available?'Available now for design, automation, production and maintenance engineering roles, in Sri Lanka or abroad.':'Connect with me for professional enquiries.');contactNote.hidden=!contactNote.textContent.trim();
+  const selected = profile.heroProjects??['glove','boxmachine'];
+  const pics = [...new Set(selected.filter(Boolean))].map(id=>PRJ.find(p=>p.id===id)?.hero).filter(h=>h?.src);
   const a = pics[0], b = pics[1];
   document.getElementById('heroPics').innerHTML =
-    (a ? `<img class="hs1 ${dia(a)}" src="${esc(a.src)}" alt="">` : '') +
-    (b && b !== a ? `<img class="hs2 ${dia(b)}" src="${esc(b.src)}" alt="">` : '');
+    (a ? `<img class="hs1 ${dia(a)}" src="${esc(a.src)}" alt="${esc(a.cap||'Featured project')}">` : '') +
+    (b && b !== a ? `<img class="hs2 ${dia(b)}" src="${esc(b.src)}" alt="${esc(b.cap||'Featured project')}">` : '');
 
   const stats = [
     [PRJ.length, 'engineering projects'],

@@ -1,10 +1,10 @@
-ENGINEERING PORTFOLIO V3.0 | VIDHURA POLGOLLA
+ENGINEERING PORTFOLIO V3.1 | VIDHURA POLGOLLA
 Modern design + visual content manager (no coding required)
 
-FIRST UPDATE FROM V2.4
+FIRST UPDATE FROM V3.0
 1. Back up your existing local GitHub repository folder. Keep the hidden .git folder.
-2. Extract the V3.0 Update Only ZIP into that repository root, replacing existing files.
-   If starting from scratch, use the complete V3.0 ZIP instead.
+2. Extract the V3.1 Update Only ZIP into that repository root, replacing existing files.
+   If starting from scratch, use the complete V3.1 ZIP instead.
 3. Double-click index.html to preview the website.
 4. In GitHub Desktop, check Changes, enter a commit summary, Commit to main, Push origin.
 5. Check Settings > Pages and Actions for successful deployment. Refresh the website.
@@ -18,8 +18,7 @@ ADD OR EDIT A PROJECT (EVERY TIME)
    Choose your own cover image; attach multiple gallery images if you want.
    Open the optional sections to add facts, metrics, technical details, results,
    tools and YouTube links or MP4/WebM files. Do not enter unverified results.
-5. Use Earlier / Later to reorder projects. The first two project cover photos
-   automatically appear on the homepage. Projects linked to the existing CAD/impact
+5. Use Earlier / Later to reorder projects. Choose homepage photos separately in Profile, career & contact. Projects linked to the existing CAD/impact
    modules cannot be deleted from the manager (to avoid broken links).
 6. Save to portfolio folder: pick the same cloned repository root when prompted.
    This writes the content file and new assets locally; it does not publish online.
@@ -31,10 +30,13 @@ ADD OR EDIT A PROJECT (EVERY TIME)
 8. Commit the changes and Push origin in GitHub Desktop. Done.
 
 PROFILE UPDATES
-Use Profile, CV & contact to edit the homepage headline, summary, availability,
-About introduction, homepage metrics, contact links, CV (PDF) and portrait (JPG).
-These values appear publicly after you push. Existing detailed experience, awards
-and other About page sections are preserved; they are not editable in this manager.
+Use Profile, career & contact to edit the headline, summary, career/availability badge,
+contact section message, featured photos, career experience, About introduction,
+homepage metrics, contact links, CV (PDF) and portrait (JPG). Add, edit, remove or
+reorder experience entries; use a period such as Jan 2027 – Present for a current job.
+Use Open to work / Currently employed / Hide availability to change both messages
+quickly, or type your own badge and contact text. Leave either field blank to hide it.
+These values appear publicly after pushing. Other About sections remain unchanged.
 
 IMPORTANT
 - No account, server, AI, API key or paid service is required by the manager.
@@ -52,11 +54,12 @@ IMPORTANT
 - Industrial Impact Dashboard retains its existing verified project data and
   calculation scenarios; project metrics you add appear on project pages, not
   automatically in that dashboard. Review existing dashboard figures separately.
-- Update-only ZIP requires V2.4 already in your repository. Use full ZIP if unsure.
+- Update-only ZIP requires V3.0 already in your repository. It intentionally does not
+  replace portfolio-content.js, so your own saved content remains intact. Use full ZIP if unsure.
 - No evidence vault, interview studio or illustrative 3D models were reintroduced.
 
 TESTING
-12 original projects migrated; new-project form and asset import tested in Chromium
+V3.0: 12 original projects migrated; new-project form and asset import tested in Chromium
 with inlined page resources, generated ZIP validated and reloaded with a test project.
 Test project removed from final deliverables. Browser environment blocks direct
 local/network navigation; native folder-picker save, actual GitHub Pages deployment,
