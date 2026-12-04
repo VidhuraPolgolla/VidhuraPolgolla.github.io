@@ -29,6 +29,10 @@ const CMS_DEFAULTS = {
       "visible": true
     },
     {
+      "id": "blog",
+      "visible": false
+    },
+    {
       "id": "contact",
       "visible": true
     }
