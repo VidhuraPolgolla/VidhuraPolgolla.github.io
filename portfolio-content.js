@@ -1427,7 +1427,7 @@ const PORTFOLIO_CONTENT = {
       },
       {
         "id": "blog",
-        "visible": false
+        "visible": true
       },
       {
         "id": "contact",
