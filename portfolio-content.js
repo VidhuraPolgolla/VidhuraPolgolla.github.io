@@ -1,62 +1,6 @@
 const PORTFOLIO_CONTENT = {
   "projects": [
     {
-      "id": "project-mx9hpyyb",
-      "visibility": "Published",
-      "featured": true,
-      "title": "Test",
-      "nav": "Test",
-      "tag": "Industrial",
-      "sub": "fdszfddfsz",
-      "lead": "dzsfzsfsfdsfs\nzfsfdsfsdzf\nszf\ndfszfsdf",
-      "meta": [
-        [
-          "fsfzdf",
-          "11"
-        ],
-        [
-          "sfzfedfz",
-          "12"
-        ]
-      ],
-      "metrics": [
-        [
-          "12.5",
-          "LKR"
-        ]
-      ],
-      "sections": [],
-      "results": [],
-      "tools": [],
-      "gallery": [
-        {
-          "src": "images/project-mx9hpyyb-1796419469245-jz3f8-caps-png.webp",
-          "cap": "xvdsfs dfaedf ",
-          "diagram": false
-        },
-        {
-          "src": "images/project-mx9hpyyb-1796419469465-bi2f2-caps-wt.webp",
-          "cap": "dszf dsf fzs fs",
-          "diagram": false
-        },
-        {
-          "src": "images/project-mx9hpyyb-1796419469629-ul0rl-gemini-generated-image-1qvryj1qvryj1qvr.webp",
-          "cap": "fzd sf zdsf sz ",
-          "diagram": false
-        },
-        {
-          "src": "images/project-mx9hpyyb-1796419524424-27ko1-mme-png2.webp",
-          "cap": "sDFe sfs ",
-          "diagram": true
-        }
-      ],
-      "hero": {
-        "src": "images/project-mx9hpyyb-1796419447271-md8ah-caps-black.webp",
-        "cap": "Hklacs dadaas",
-        "diagram": false
-      }
-    },
-    {
       "id": "creamline",
       "nav": "Cream line synchronization",
       "tag": "Industry · Kaizen",
@@ -1239,13 +1183,6 @@ const PORTFOLIO_CONTENT = {
         "Process Improvement"
       ],
       "type": "Industrial"
-    },
-    "project-mx9hpyyb": {
-      "status": "sfzdfsfd",
-      "disc": [
-        "Automation"
-      ],
-      "type": "Industrial"
     }
   },
   "videos": {
@@ -1270,8 +1207,7 @@ const PORTFOLIO_CONTENT = {
     "stacking": [],
     "airtrap": [],
     "hopper": [],
-    "cartesian": [],
-    "project-mx9hpyyb": []
+    "cartesian": []
   },
   "pages": [
     {
