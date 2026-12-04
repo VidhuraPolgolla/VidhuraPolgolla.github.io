@@ -1,17 +1,64 @@
-ENGINEERING PORTFOLIO V2.4 — VIDHURA POLGOLLA
+ENGINEERING PORTFOLIO V3.0 | VIDHURA POLGOLLA
+Modern design + visual content manager (no coding required)
 
-Open index.html after extracting the complete ZIP. Keep images/ and models/ intact.
+FIRST UPDATE FROM V2.4
+1. Back up your existing local GitHub repository folder. Keep the hidden .git folder.
+2. Extract the V3.0 Update Only ZIP into that repository root, replacing existing files.
+   If starting from scratch, use the complete V3.0 ZIP instead.
+3. Double-click index.html to preview the website.
+4. In GitHub Desktop, check Changes, enter a commit summary, Commit to main, Push origin.
+5. Check Settings > Pages and Actions for successful deployment. Refresh the website.
+   If you see the old design, hard-refresh/reopen after the service worker updates.
 
-V2.4: Corrected the cream filling case study to describe the timing-dependent original control, shared SSR sensor input, relocated second sensor, and eight-bottle release/fill sequence. Added the original operation clip in compressed MP4 format and a functional sequence diagram. Video loads on demand; hosted offline cache excludes the video. Publish only with company permission.
+ADD OR EDIT A PROJECT (EVERY TIME)
+1. In GitHub Desktop, Fetch/Pull origin first. Repository > Show in Explorer.
+2. In the cloned folder, double-click manage.html (Chrome or Edge recommended).
+3. Choose + New or select an existing project from the left sidebar.
+4. Fill title, subtitle, short overview, status, project context and engineering disciplines.
+   Choose your own cover image; attach multiple gallery images if you want.
+   Open the optional sections to add facts, metrics, technical details, results,
+   tools and YouTube links or MP4/WebM files. Do not enter unverified results.
+5. Use Earlier / Later to reorder projects. The first two project cover photos
+   automatically appear on the homepage. Projects linked to the existing CAD/impact
+   modules cannot be deleted from the manager (to avoid broken links).
+6. Save to portfolio folder: pick the same cloned repository root when prompted.
+   This writes the content file and new assets locally; it does not publish online.
+   If the browser denies folder access, use Download update ZIP instead. Extract it
+   INTO the cloned repository root, replacing portfolio-content.js when asked.
+   The update ZIP includes selected new images/videos in the correct folders.
+7. Reopen or refresh index.html to check your changes. Reopen manage.html from
+   the updated folder before another editing session; do not use an older copy.
+8. Commit the changes and Push origin in GitHub Desktop. Done.
 
-V2.3: Added the cream filling line synchronization case study, two original photographs, recruiter links and reported before/after performance. Weekly Kaizen recognition distinguished from LABSA’s then-record score. No new CAD files.
+PROFILE UPDATES
+Use Profile, CV & contact to edit the homepage headline, summary, availability,
+About introduction, homepage metrics, contact links, CV (PDF) and portrait (JPG).
+These values appear publicly after you push. Existing detailed experience, awards
+and other About page sections are preserved; they are not editable in this manager.
 
-V2.2: Evidence Vault and Interview Studio removed. Existing project galleries and CV retained. Engineering Lab contains CAD Studio, Toolbox and Impact Dashboard. Recruiter mode remains. Cartesian Automated Sorting System is described as a low-cost DIY freelance client design; no new performance or cost figures claimed.
+IMPORTANT
+- No account, server, AI, API key or paid service is required by the manager.
+- The manager is a local file editor/exporter, not a password-protected online CMS.
+  Even if someone opens its hosted URL they cannot change your GitHub repository.
+  Don't enter private information you do not intend to publish.
+- Draft edits are held in the open editor until saved/exported. Save before closing.
+- Never delete the hidden .git folder or change project IDs manually.
+- The old projects.js, pages.js and videos.js are legacy files; the site now uses
+  portfolio-content.js. Do not edit those legacy files. No coding is needed.
+- Media should be yours and authorized for public posting. Use compressed files;
+  the manager rejects individual files above 95 MiB. Original existing 3D assets
+  remain unchanged and load on demand. New interactive 3D assemblies require
+  separate conversion/integration; this manager adds projects, photos and videos.
+- Industrial Impact Dashboard retains its existing verified project data and
+  calculation scenarios; project metrics you add appear on project pages, not
+  automatically in that dashboard. Review existing dashboard figures separately.
+- Update-only ZIP requires V2.4 already in your repository. Use full ZIP if unsure.
+- No evidence vault, interview studio or illustrative 3D models were reintroduced.
 
-CAD STUDIO: Select either original Cartesian sorting assembly or Double-Feeding Corrugated Box Forming Machine. Both project pages link directly to their own model. Click Load interactive 3D model. Requires WebGL2 and sufficient graphics memory. Original renders remain available if the model cannot load. Original GLB bytes preserved as base64 script chunks, each below 10 MB; this supports local file use and avoids GitHub's 100 MiB single-file limit. Box model is 101 MiB and loads only on request. Lighting is simplified; component names are original export names. Exploded view is a visual separation, not a motion simulation.
-
-HOSTING: Back up repository, replace old files with contents of ZIP at repository root. GitHub Desktop or Git recommended for large files. No backend needed. CAD geometry is public and recoverable from chunk files; publish only with permission. Local files work without internet except external media. Service worker retains core site and caches model chunks on demand. Hosted service worker and graphics compatibility should be verified on target device.
-
-CONTENT: projects.js contains project copy. v2-data.js contains roles and statuses. cad-data.js maps original assemblies. Original CV and galleries preserved. Do not add unapproved projects or metrics.
-
-TESTS: V2.4 JavaScript syntax, project references, video encoding and asset paths checked. Live GitHub Pages deployment and WebGL2 rendering not verified in this revision.
+TESTING
+12 original projects migrated; new-project form and asset import tested in Chromium
+with inlined page resources, generated ZIP validated and reloaded with a test project.
+Test project removed from final deliverables. Browser environment blocks direct
+local/network navigation; native folder-picker save, actual GitHub Pages deployment,
+service-worker caching, external video playback and actual WebGL rendering require
+verification on your own PC. ZIP export is the fallback to native folder saving.

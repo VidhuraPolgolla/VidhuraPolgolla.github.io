@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vidhura Polgolla">
 <meta property="og:title" content="Vidhura Polgolla, Mechanical &amp; Manufacturing Engineer">
-<meta property="og:description" content="Machine design, PLC and HMI control, industrial instrumentation and process improvement. Ten projects from university capstone work to live FMCG production lines.">
+<meta property="og:description" content="Machine design, PLC and HMI control, industrial instrumentation and process improvement. Projects from university capstone work to live FMCG production lines.">
 <meta property="og:url" content="https://vidhurapolgolla.github.io/">
 <meta property="og:image" content="https://vidhurapolgolla.github.io/images/share-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,19 +23,10 @@
 <meta name="twitter:description" content="Machine design, PLC and HMI control, industrial automation.">
 <meta name="twitter:image" content="https://vidhurapolgolla.github.io/images/share-preview.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 
-<!-- ====================================================================
-     Content lives in these files. Edit those, not this one.
-       projects.js  - the projects
-       pages.js     - About and any other pages
-       videos.js    - videos for each project
-     ==================================================================== -->
-<script src="projects.js"></script>
-<script src="pages.js"></script>
-<script src="videos.js"></script>
+<!-- Edit content using manage.html. The Project Manager maintains portfolio-content.js. -->
+<script src="portfolio-content.js"></script>
+<script src="content-runtime.js"></script>
 <script src="v2-data.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 
@@ -352,6 +343,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
 </style>
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="modern.css">
 </head>
 <body>
 
@@ -397,11 +389,11 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 
   <section id="work" class="shell">
     <div class="sec-head">
-      <h2>Selected work</h2>
+      <h2>Engineering projects</h2>
       <p>Industrial, academic and freelance engineering projects.</p>
     </div>
-    <div class="v2-role"><div><div class="v2-kicker" style="color:#16668e">Recruiter mode</div><h3>Explore by role</h3><label class="v2-control">Engineering discipline<select id="roleSelect"></select></label></div><div><h3 id="roleTitle"></h3><p id="roleDesc"></p><div class="chips" id="roleSkills"></div><div class="v2-actions"><button class="v2-btn" id="shareRole">Copy role link</button><span id="shareStatus" role="status" class="v2-muted"></span></div></div></div>
-    <div class="v2-search"><label class="v2-control">Search projects<input id="projectSearch" type="search" placeholder="Search tools, projects or skills"></label><label class="v2-control">Project context<select id="contextFilter"><option>All contexts</option><option>Industrial</option><option>Academic</option><option>Freelance</option></select></label></div>
+    <details class="role-panel"><summary>Explore by engineering role <span>Recruiter mode</span></summary><div class="v2-role"><div><div class="v2-kicker" style="color:#16668e">Recruiter mode</div><h3>Find projects by role</h3><label class="v2-control">Engineering discipline<select id="roleSelect"></select></label></div><div><h3 id="roleTitle"></h3><p id="roleDesc"></p><div class="chips" id="roleSkills"></div><div class="v2-actions"><button class="v2-btn" id="shareRole">Copy role link</button><span id="shareStatus" role="status" class="v2-muted"></span></div></div></div></details>
+    <div class="v2-search"><label class="v2-control">Search projects<input id="projectSearch" type="search" placeholder="Search tools, projects or skills"></label><label class="v2-control">Project context<select id="contextFilter"><option>All contexts</option><option>Industrial</option><option>Academic</option><option>Freelance</option><option>Personal</option><option>Other</option></select></label></div>
     <div class="filters" id="filters" aria-label="Engineering discipline"></div><p id="projectCount" class="v2-count" role="status"></p>
     <div class="grid" id="grid"></div>
   </section>
@@ -414,7 +406,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
   </section>
 
   <section id="skills" class="shell"><div class="sec-head"><h2>Technical competencies</h2><p>Engineering capabilities connected to project evidence.</p></div><div class="v2-skillgrid" id="skillGrid"></div></section>
-  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V2.4</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
+  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V3.0</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
   <section id="contact">
     <div class="shell">
       <div class="sec-head"><h2>Get in touch</h2>
@@ -436,7 +428,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 <footer>
   <div class="foot">
     <div>Vidhura Polgolla, Mechanical &amp; Manufacturing Engineering, University of Ruhuna</div>
-    <div>Dambulla, Sri Lanka · Portfolio V2.4</div>
+    <div>Dambulla, Sri Lanka · Portfolio V3.0</div>
   </div>
 </footer>
 
@@ -452,15 +444,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 </div>
 
 <script>
-/* ============ EDIT YOUR CONTACT DETAILS HERE ============
-   Each line is: label, what people see, the link.
-   The icon name is the last item: mail, phone, linkedin or pin. */
-const CONTACT = [
-  ["Email",    "vspolgolla@icloud.com", "mailto:vspolgolla@icloud.com",                 "mail"],
-  ["Phone",    "+94 77 208 0395",       "tel:+94772080395",                             "phone"],
-  ["LinkedIn", "vidhura-polgolla",      "https://www.linkedin.com/in/vidhura-polgolla/","linkedin"],
-  ["Location", "Dambulla, Sri Lanka",   "",                                             "pin"],
-];
+/* Contact details are managed in the visual Project Manager. */
 /* ======================================================== */
 
 const ICONS = {
@@ -498,6 +482,8 @@ function ytId(s){
 
 /* ---------------- hero ---------------- */
 function buildHero(){
+  const profile=PORTFOLIO_CONTENT.profile;
+  document.querySelector(".hero-role").textContent=profile.headline;document.querySelector(".hero-p").textContent=profile.summary;document.querySelector(".v2-heroavailable").hidden=!profile.available;
   const pics = PRJ.map(p=>p.hero).filter(Boolean);
   const a = pics[0], b = pics[1];
   document.getElementById('heroPics').innerHTML =
@@ -506,9 +492,7 @@ function buildHero(){
 
   const stats = [
     [PRJ.length, 'engineering projects'],
-    ['2', 'industrial internships'],
-    ['LKR 1.2M', 'estimated annual savings at Hemas'],
-    ['2', 'CAD & PLC competition championships'],
+    ...profile.stats,
   ];
   document.getElementById('strip').innerHTML = stats.map(s =>
     `<div class="sv"><b class="num">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
@@ -534,14 +518,14 @@ function buildGrid(){
     const m = (p.metrics||[])[0];
     return `<button class="card" data-i="${i}">
       <div class="cimg">
-        ${p.hero?`<img class="${dia(p.hero)}" src="${esc(p.hero.src)}" alt="${esc(p.hero.cap||p.title)}" loading="lazy">`:''}
+        ${p.hero?`<img class="${dia(p.hero)}" src="${esc(p.hero.src)}" alt="${esc(p.hero.cap||p.title)}" loading="lazy">`:'<div class="no-image">Project overview</div>'}
         ${p.tag?`<span class="ctag">${esc(p.tag)}</span>`:''}
       </div>
       <div class="cbody">
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.sub||'')}</p><div class="v2-cardstatus">${esc(projectInfo(p).status)}${role!=='all'&&ROLES[role].ids.includes(p.id)?' · Role match':''}</div>
         ${m?`<div class="cmet"><b class="num">${esc(m[0])}</b><span>${esc(m[1])}</span></div>`:''}
-      </div></button>`;
+      <span class="card-open">View project <span>↗</span></span></div></button>`;
   }).join('') || '<p>No projects match. Try changing the filters.</p>';
   document.querySelectorAll('.card').forEach(c =>
     c.addEventListener('click', () => go('#/p/' + PRJ[+c.dataset.i].id)));
@@ -749,14 +733,13 @@ window.addEventListener('scroll',onScroll,{passive:true});
 /* ---------------- V2 recruiter and lab navigation ---------------- */
 async function copyLink(url, target){try{await navigator.clipboard.writeText(url);target.textContent='Link copied.';}catch{target.textContent=url;}}
 function updateRole(){const r=ROLES[role];document.getElementById('roleTitle').textContent=r.name;document.getElementById('roleDesc').textContent=r.desc;document.getElementById('roleSkills').innerHTML=r.skills.map(t=>`<span class="chip">${esc(t)}</span>`).join('');document.querySelectorAll('#labGrid a[href^="lab.html"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('role',role);a.href=u.href;});}
-function buildV2(){const sel=document.getElementById('roleSelect');sel.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');sel.value=role;updateRole();sel.onchange=()=>{role=sel.value;const url=new URL(location.href);if(role==='all')url.searchParams.delete('role');else url.searchParams.set('role',role);try{history.replaceState(null,'',url);}catch{}updateRole();buildGrid();};document.getElementById('projectSearch').oninput=buildGrid;document.getElementById('contextFilter').onchange=buildGrid;document.getElementById('shareRole').onclick=()=>{const url=new URL(location.href);url.hash='work';if(role!=='all')url.searchParams.set('role',role);copyLink(url.href,document.getElementById('shareStatus'));};document.getElementById('skillGrid').innerHTML=COMPETENCIES.map(([title,desc,ids])=>`<article class="v2-skill"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${ids.map(id=>`<a href="#/p/${id}">${esc(projectById(id).nav)} →</a>`).join('')}</article>`).join('');document.getElementById('labGrid').innerHTML=[['cad','01 / DESIGN','3D CAD Studio','Explore my original CAD assemblies.'],['tools','02 / CALCULATE','Engineering Toolbox','Quick engineering calculations.'],['impact','03 / MEASURE','Industrial Impact','Reported results and estimated savings.'],['recruiter','04 / EXPLORE','Smart Recruiter Mode','Find role-relevant projects.']].map(([tab,k,t,d])=>`<a class="v2-labcard" href="${tab==='recruiter'?'#work':'lab.html?tab='+tab+'&role='+role}"><b>${k}</b><h3>${t}</h3><p>${d}</p></a>`).join('');}
+function buildV2(){const sel=document.getElementById('roleSelect');sel.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');sel.value=role;document.querySelector(".role-panel").open=role!=="all";updateRole();sel.onchange=()=>{role=sel.value;const url=new URL(location.href);if(role==='all')url.searchParams.delete('role');else url.searchParams.set('role',role);try{history.replaceState(null,'',url);}catch{}updateRole();buildGrid();};document.getElementById('projectSearch').oninput=buildGrid;document.getElementById('contextFilter').onchange=buildGrid;document.getElementById('shareRole').onclick=()=>{const url=new URL(location.href);url.hash='work';if(role!=='all')url.searchParams.set('role',role);copyLink(url.href,document.getElementById('shareStatus'));};document.getElementById('skillGrid').innerHTML=COMPETENCIES.map(([title,desc,ids])=>`<article class="v2-skill"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${ids.filter(id=>projectById(id)).map(id=>`<a href="#/p/${id}">${esc(projectById(id).nav)} →</a>`).join('')}</article>`).join('');document.getElementById('labGrid').innerHTML=[['cad','01 / DESIGN','3D CAD Studio','Explore my original CAD assemblies.'],['tools','02 / CALCULATE','Engineering Toolbox','Quick engineering calculations.'],['impact','03 / MEASURE','Industrial Impact','Reported results and estimated savings.'],['recruiter','04 / EXPLORE','Smart Recruiter Mode','Find role-relevant projects.']].map(([tab,k,t,d])=>`<a class="v2-labcard" href="${tab==='recruiter'?'?role=automation#work':'lab.html?tab='+tab+'&role='+role}"><b>${k}</b><h3>${t}</h3><p>${d}</p></a>`).join('');}
 /* ---------------- start ---------------- */
 if (!PRJ){
   document.body.innerHTML = `<div class="err"><h3>Content files did not load</h3>
-    <p>This page needs <code>projects.js</code>, <code>pages.js</code> and <code>videos.js</code>
+    <p>This page needs <code>portfolio-content.js</code> and <code>content-runtime.js</code>
     in the same folder as <code>index.html</code>, plus the <code>images</code> folder.</p>
-    <p>If you just edited one of them, check that every comma, quote mark and bracket is still
-    in place. One missing bracket stops the whole file loading.</p></div>`;
+    <p>Use the visual Project Manager to update content.</p></div>`;
 } else {
   buildHero(); buildV2(); buildFilters(); buildGrid(); buildAbout(); buildContact();
   route(); onScroll();

@@ -1,18 +1,3 @@
-/* V2 project metadata and evidence map. Original project descriptions remain in projects.js. */
-const PROJECT_INFO = {
- creamline:{status:"Industrial implementation",disc:["Automation","Process Improvement","Manufacturing","Maintenance"],type:"Industrial"},
- cartesian:{status:'Design completed',disc:['Mechanical Design','Manufacturing'],type:'Freelance'},
- glove:{status:'Working pilot prototype',disc:['Automation','Mechanical Design','Embedded Systems','Simulation'],type:'Academic',review:'The 0.001 psi figure is a stated measurement requirement; experimental accuracy and final controller configuration should be confirmed before claiming a validated specification.'},
- boxmachine:{status:'Design & simulation',disc:['Mechanical Design','Automation','Simulation','Manufacturing'],type:'Academic',review:'Cycle time and costs are design estimates, not measured production results. FEA factors of safety are specific to each simulated component.'},
- sorting:{status:'Working demonstration',disc:['Automation','Mechanical Design','Manufacturing'],type:'Academic'},
- labsa:{status:'Industrial implementation',disc:['Automation','Process Improvement','Manufacturing'],type:'Industrial',review:'Annual savings are estimated. Dosing accuracy and scrap factor are reported project results.'},
- changeover:{status:'Industrial implementation',disc:['Automation','Process Improvement','Manufacturing','Maintenance'],type:'Industrial'},
- rolls:{status:'Simulated concept',disc:['Automation','Simulation','Manufacturing'],type:'Academic'},
- sprinkler:{status:'Fabricated & trialled',disc:['Mechanical Design','Manufacturing','Process Improvement'],type:'Industrial'},
- stacking:{status:'Concept design',disc:['Mechanical Design','Manufacturing'],type:'Industrial'},
- airtrap:{status:'Concept design',disc:['Mechanical Design','Automation','Manufacturing'],type:'Industrial'},
- hopper:{status:'Design completed',disc:['Mechanical Design','Manufacturing','Process Improvement'],type:'Industrial'}
-};
 const ROLES = {
  all:{name:'All engineering roles',desc:'Explore the full range of projects, industrial experience and technical skills.',ids:['creamline','glove','boxmachine','cartesian','labsa'],skills:['Machine design','Automation','Manufacturing','Maintenance']},
  automation:{name:'Automation Engineering',desc:'PLC & HMI, sensors, control systems and industrial instrumentation.',ids:['creamline','glove','labsa','sorting','rolls','changeover'],skills:['PLC & HMI','Instrumentation','Embedded systems','Pneumatics']},
@@ -27,6 +12,8 @@ const COMPETENCIES = [
  ['Manufacturing & maintenance','Process improvement, troubleshooting and reliability practices from FMCG internships.',['creamline','changeover','labsa','hopper']],
  ['Leadership & communication','Team collaboration, engineering competitions and REF Media leadership.',['sorting','glove']]
 ];
+const ROLE_DISC = {automation:['Automation','Embedded Systems'],design:['Mechanical Design','Simulation'],maintenance:['Maintenance'],production:['Manufacturing','Process Improvement']};
+for(const [key,role] of Object.entries(ROLES)) {role.ids=role.ids.filter(id=>PROJECTS.some(p=>p.id===id));if(ROLE_DISC[key]) for(const p of PROJECTS) if((PROJECT_INFO[p.id]?.disc||[]).some(d=>ROLE_DISC[key].includes(d))&&!role.ids.includes(p.id)) role.ids.push(p.id);}
 const projectInfo = p => PROJECT_INFO[p.id] || {status:'See project details',disc:[],type:p.tag||'Other'};
 const projectById = id => PROJECTS.find(p=>p.id===id);
 const roleFromURL = () => {const v=new URLSearchParams(location.search).get('role');return Object.hasOwn(ROLES,v)?v:'all';};
