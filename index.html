@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="analytics.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vidhura Polgolla, Mechanical &amp; Manufacturing Engineer</title>
 <meta name="description" content="Machine design, PLC and HMI control, and industrial automation projects by Vidhura Polgolla.">
@@ -354,7 +355,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="modern.css"><link rel="stylesheet" href="v4.css">
 <link rel="stylesheet" href="exhibit.css"><script src="exhibit.js"></script>
-<link rel="canonical" href="https://vidhurapolgolla.github.io/"><link rel="canonical" href="https://vidhurapolgolla.github.io/"></head>
+<link rel="canonical" href="https://vidhurapolgolla.github.io/"></head>
 <body>
 
 <header id="bar">
@@ -415,7 +416,8 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
     </div>
   </section>
 
-  <section id="career" class="shell"><div class="sec-head"><h2>Career timeline</h2><p>Professional experience and milestones.</p></div><div id="careerBody"></div></section>
+  <section id="career" class="shell"><div class="sec-head"><h2>Experience &amp; education</h2></div><div id="careerBody"></div></section>
+  <section id="awards" class="shell"><div class="sec-head"><h2>Awards &amp; certifications</h2></div><div id="awardsBody"></div></section>
   <section id="skills" class="shell"><div class="sec-head"><h2>Technical competencies</h2><p>Engineering capabilities connected to project evidence.</p></div><div class="v2-skillgrid" id="skillGrid"></div></section>
   <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
   <section id="contact">
@@ -564,16 +566,62 @@ function blocks(list, cls){
   }).join('');
 }
 
-/* ---------------- about ---------------- */
+/* ---------------- about and career ---------------- */
+function careerPanel(heading, entries, education = false){
+  if (!entries?.length) return '';
+  return `<section class="career-block career-panel">
+    <h3>${heading}</h3>
+    <ul class="career-entries">${entries.map(entry => {
+      const title = education ? entry.where : entry.what;
+      const subtitle = education ? entry.what : entry.where;
+      const initials = String(entry.where || title || '').match(/[A-Za-z0-9]+/g)?.slice(0, 2).map(word => word[0]).join('').toUpperCase();
+      return `<li class="career-entry">
+        ${entryLogo(entry.logo) || `<span class="career-initials" aria-hidden="true">${esc(initials)}</span>`}
+        <div>
+          <h4>${esc(title)}</h4>
+          ${subtitle ? `<p class="career-organization">${esc(subtitle)}</p>` : ''}
+          <p class="career-date">${esc(entry.when)}</p>
+          ${entry.l?.length ? `<ul class="career-notes">${entry.l.map(note => `<li>${esc(note)}</li>`).join('')}</ul>` : ''}
+        </div>
+      </li>`;
+    }).join('')}</ul>
+  </section>`;
+}
+
+function awardGroups(blocks){
+  const items = blocks.flatMap(block => block.l.map((title, index) => ({
+    title,
+    logo: block.logos?.[index],
+    certification: /certificat|credential/i.test(title)
+  })));
+  const group = (label, entries) => entries.length ? `<section class="recognition-group">
+    <h3>${label}</h3>
+    <ul>${entries.map(entry => `<li>${entryLogo(entry.logo)}<p>${esc(entry.title)}</p></li>`).join('')}</ul>
+  </section>` : '';
+  return group('Awards &amp; recognition', items.filter(item => !item.certification))
+    + group('Certifications', items.filter(item => item.certification));
+}
+
 function buildAbout(){
   const ab = PGS.find(p=>p.id==='about') || PGS[0];
   if (!ab){ document.getElementById('about').style.display='none'; return; }
   document.getElementById('aboutTitle').textContent = ab.title || 'About';
   document.getElementById('aboutSub').textContent = ab.sub || '';
-  const all = (ab.blocks||[]).filter(b => !/get in touch|contact/i.test(b.h||'') && b.h!=='Experience');
-  /* prose on the left, skill lists on the right, so the split means something */
-  const experience=(ab.blocks||[]).find(b=>b.h==='Experience');
-  document.getElementById('careerBody').innerHTML=blocks([...(experience?.timeline?.length?[{...experience,h:'Professional experience'}]:[]),...(PORTFOLIO_CONTENT.milestones?.length?[{h:'Milestones',timeline:PORTFOLIO_CONTENT.milestones}]:[])],'career-block');
+  const aboutBlocks = ab.blocks || [];
+  const experience = aboutBlocks.find(block => block.h === 'Experience');
+  const education = aboutBlocks.find(block => block.h === 'Education');
+  const awards = aboutBlocks.filter(block => block.l?.length && /award|certificat|credential/i.test(block.h || ''));
+  const all = aboutBlocks.filter(block => ![experience, education, ...awards].includes(block)
+    && !/get in touch|contact/i.test(block.h || ''));
+  const career = document.getElementById('careerBody');
+  const awardsBody = document.getElementById('awardsBody');
+  career.innerHTML = careerPanel('Experience', experience?.timeline)
+    + careerPanel('Education', education?.timeline, true)
+    + (education?.rows?.length ? blocks([education], 'career-block') : '')
+    + careerPanel('Milestones', PORTFOLIO_CONTENT.milestones);
+  awardsBody.innerHTML = awardGroups(awards);
+  document.getElementById('career').dataset.empty = String(!career.innerHTML);
+  document.getElementById('awards').dataset.empty = String(!awardsBody.innerHTML);
   const prose = all.filter(b => !b.chips);
   const skills = all.filter(b => b.chips);
   document.getElementById('aboutBody').innerHTML =
@@ -609,7 +657,7 @@ function openProject(id){
     const id2 = isFile ? null : ytId(src);
     const player = isFile
       ? `<video controls playsinline preload="none"${p.id==='creamline'?' poster="images/cream-line.webp"':''} src="${esc(src)}"></video>`
-      : id2 ? `<iframe src="https://www.youtube.com/embed/${esc(id2)}?rel=0" allowfullscreen
+      : id2 ? `<iframe src="https://www.youtube.com/embed/${esc(id2)}?rel=0&amp;enablejsapi=1" allowfullscreen
                  title="${esc(cap||p.title)}" loading="lazy"></iframe>`
             : `<div class="vbad">Could not read this video link. Paste the full YouTube link.</div>`;
     const link = id2 ? `<a class="vlink" href="https://www.youtube.com/watch?v=${esc(id2)}"
@@ -659,8 +707,9 @@ function openProject(id){
   document.querySelectorAll('#gal figure').forEach(f=>
     f.addEventListener('click',()=>openLb(all,+f.dataset.g+(p.hero?1:0))));
   document.querySelectorAll('#dhero,#gal figure').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}}));
-  document.getElementById('shareProject').onclick=()=>copyLink(location.href,document.getElementById('projectShareStatus'));
+  document.getElementById('shareProject').onclick=()=>copyLink(location.href,document.getElementById('projectShareStatus'),'project');
   document.title=p.title+' | '+PROFILE.name;
+  window.portfolioAnalytics?.view('/#/p/' + encodeURIComponent(p.id), 'project', p.id);
   document.getElementById('back').addEventListener('click',()=>go('#work'));
   if (prev) document.getElementById('pp').addEventListener('click',()=>go('#/p/'+prev.id));
   if (next) document.getElementById('pn').addEventListener('click',()=>go('#/p/'+next.id));
@@ -672,6 +721,7 @@ function openProject(id){
 
 function showHome(anchor){
   detail.classList.remove('on'); home.style.display=''; document.title=CMS.seo.title;
+  window.portfolioAnalytics?.view('/', 'home');
   if (anchor && anchor !== '#top'){
     const el = document.getElementById(anchor.slice(1));
     if (el) el.scrollIntoView(); else window.scrollTo(0,0);
@@ -682,7 +732,7 @@ function showHome(anchor){
 
 function blogYouTubeId(value){try{const u=new URL(String(value||'').trim());if(u.protocol!=='https:')return '';const h=u.hostname.toLowerCase();let id='';if(h==='youtu.be')id=u.pathname.split('/')[1];else if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(h)){if(u.pathname==='/watch')id=u.searchParams.get('v');else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split('/')[2];}return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:'';}catch{return '';}}
 function articleBlocks(p){return Array.isArray(p.blocks)?p.blocks:(p.body||[]).map(text=>({type:'text',text}));}
-function renderArticleBlocks(p){return articleBlocks(p).map(b=>{if(b.type==='heading')return b.text?`<h2>${esc(b.text)}</h2>`:'';if(b.type==='image')return b.src?`<figure class="blog-inline-photo"><img src="${esc(b.src)}" alt="${esc(b.alt||'')}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}</figure>`:'';if(b.type==='youtube'){const id=blogYouTubeId(b.url);return id?`<figure class="blog-inline-video"><div class="blog-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(b.caption||'YouTube video')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figure>`:'';}return b.text?`<p>${esc(b.text)}</p>`:'';}).join('');}
+function renderArticleBlocks(p){return articleBlocks(p).map(b=>{if(b.type==='heading')return b.text?`<h2>${esc(b.text)}</h2>`:'';if(b.type==='image')return b.src?`<figure class="blog-inline-photo"><img src="${esc(b.src)}" alt="${esc(b.alt||'')}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}</figure>`:'';if(b.type==='youtube'){const id=blogYouTubeId(b.url);return id?`<figure class="blog-inline-video"><div class="blog-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1" title="${esc(b.caption||'YouTube video')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figure>`:'';}return b.text?`<p>${esc(b.text)}</p>`:'';}).join('');}
 /* Blog tab: only published records are rendered, and only when the tab is enabled. */
 function blogEnabled(){return CMS.sections.some(s=>s.id==='blog'&&s.visible===true);}
 function blogPosts(){return blogEnabled()?(PORTFOLIO_CONTENT.blogPosts||[]).filter(p=>p.visibility==='Published').slice().sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||(b.date||'').localeCompare(a.date||'')):[];}
@@ -694,7 +744,8 @@ function showBlog(id){
   if(id&&!p){go('#/blog');return;}
   home.style.display='none';detail.classList.add('on');bar.classList.add('solid');
   document.title=(p?p.title:'Blog')+' | '+PROFILE.name;
-  if(p){document.getElementById('detailBody').innerHTML=`<article class="blog-article"><a class="blog-back" href="#/blog">← All posts</a><div class="blog-meta">${blogMeta(p)}</div><h1>${esc(p.title)}</h1>${p.summary?`<p class="blog-lead">${esc(p.summary)}</p>`:''}${blogCover(p,'blog-hero-image')}<div class="blog-prose">${renderArticleBlocks(p)}</div>${p.tags?.length?`<div class="chips">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}<div class="blog-share"><button class="v2-btn" id="shareBlog">Copy post link</button><span id="blogShareStatus" class="v2-muted" role="status"></span></div></article>`;document.getElementById('shareBlog').onclick=()=>copyLink(location.href,document.getElementById('blogShareStatus'));
+  window.portfolioAnalytics?.view(p ? '/#/blog/' + encodeURIComponent(p.id) : '/#/blog', p ? 'article' : 'journal', p?.id);
+  if(p){document.getElementById('detailBody').innerHTML=`<article class="blog-article"><a class="blog-back" href="#/blog">← All posts</a><div class="blog-meta">${blogMeta(p)}</div><h1>${esc(p.title)}</h1>${p.summary?`<p class="blog-lead">${esc(p.summary)}</p>`:''}${blogCover(p,'blog-hero-image')}<div class="blog-prose">${renderArticleBlocks(p)}</div>${p.tags?.length?`<div class="chips">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}<div class="blog-share"><button class="v2-btn" id="shareBlog">Copy post link</button><span id="blogShareStatus" class="v2-muted" role="status"></span></div></article>`;document.getElementById('shareBlog').onclick=()=>copyLink(location.href,document.getElementById('blogShareStatus'),'article');
   }else{document.getElementById('detailBody').innerHTML=`<section class="blog-list"><a class="blog-back" href="#top">← Portfolio</a><div class="v2-kicker">ENGINEERING JOURNAL</div><h1>Blog</h1><p class="blog-lead">Articles, project insights and technical notes.</p>${posts.length?`<label class="v2-control blog-search">Search posts<input type="search" id="blogSearch" placeholder="Search articles or topics"></label>`:''}<div id="blogGrid" class="blog-grid"></div></section>`;
     const draw=()=>{const q=(document.getElementById('blogSearch')?.value||'').toLowerCase().trim(),filtered=posts.filter(p=>[p.title,p.summary,p.category,...(p.tags||[])].join(' ').toLowerCase().includes(q));document.getElementById('blogGrid').innerHTML=filtered.length?filtered.map(p=>`<a class="blog-card" href="#/blog/${encodeURIComponent(p.id)}">${blogCover(p,'blog-card-image')}<div class="blog-card-body"><small class="blog-meta">${blogMeta(p)}${p.featured?' · Featured':''}</small><h2>${esc(p.title)}</h2>${p.summary?`<p>${esc(p.summary)}</p>`:''}<span class="blog-read">Read article →</span></div></a>`).join(''):`<p class="blog-empty">${posts.length?'No matching posts.':'No articles published yet.'}</p>`;};draw();const search=document.getElementById('blogSearch');if(search)search.oninput=draw;
   }window.scrollTo(0,0);
@@ -715,7 +766,7 @@ window.addEventListener('hashchange', route);
 const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'),
       lbcap=document.getElementById('lbcap'), lbcount=document.getElementById('lbcount'),
       lbprev=document.getElementById('lbprev'), lbnext=document.getElementById('lbnext');
-function openLb(set,idx){ lbFocus=document.activeElement; lbSet=set; lbIdx=idx; lb.classList.add('on'); paintLb(); document.getElementById('lbclose').focus(); }
+function openLb(set,idx){ window.portfolioAnalytics?.event('project_image_open'); lbFocus=document.activeElement; lbSet=set; lbIdx=idx; lb.classList.add('on'); paintLb(); document.getElementById('lbclose').focus(); }
 function closeLb(){ lb.classList.remove('on'); lbFocus?.focus(); }
 function paintLb(){
   const it=lbSet[lbIdx]; if(!it) return;
@@ -772,9 +823,59 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------------- V2 recruiter and lab navigation ---------------- */
-async function copyLink(url, target){try{await navigator.clipboard.writeText(url);target.textContent='Link copied.';}catch{target.textContent=url;}}
+async function copyLink(url, target, type){
+  try {
+    await navigator.clipboard.writeText(url);
+    target.textContent = 'Link copied.';
+    window.portfolioAnalytics?.event('link_copy', {link_type: type});
+  } catch { target.textContent = url; }
+}
 function updateRole(){const r=ROLES[role];document.getElementById('roleTitle').textContent=r.name;document.getElementById('roleDesc').textContent=r.desc;document.getElementById('roleSkills').innerHTML=r.skills.map(t=>`<span class="chip">${esc(t)}</span>`).join('');document.querySelectorAll('#labGrid a[href^="lab.html"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('role',role);a.href=u.href;});}
-function buildV2(){const sel=document.getElementById('roleSelect');sel.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');sel.value=role;document.querySelector(".role-panel").open=role!=="all";updateRole();sel.onchange=()=>{role=sel.value;const url=new URL(location.href);if(role==='all')url.searchParams.delete('role');else url.searchParams.set('role',role);try{history.replaceState(null,'',url);}catch{}updateRole();buildGrid();};document.getElementById('projectSearch').oninput=buildGrid;document.getElementById('contextFilter').onchange=buildGrid;document.getElementById('shareRole').onclick=()=>{const url=new URL(location.href);url.hash='work';if(role!=='all')url.searchParams.set('role',role);copyLink(url.href,document.getElementById('shareStatus'));};document.getElementById('skillGrid').innerHTML=COMPETENCIES.map(([title,desc,ids])=>`<article class="v2-skill"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${ids.filter(id=>projectById(id)).map(id=>`<a href="#/p/${id}">${esc(projectById(id).nav)} →</a>`).join('')}</article>`).join('');document.getElementById('labGrid').innerHTML=[['cad','Design','3D CAD Studio','Explore my original CAD assemblies.'],['tools','Calculate','Engineering Toolbox','Quick engineering calculations.'],['impact','Measure','Industrial Impact','Reported results and estimated savings.'],['recruiter','Explore','Smart Recruiter Mode','Find role-relevant projects.']].map(([tab,k,t,d])=>`<a class="v2-labcard" href="${tab==='recruiter'?'?role=automation#work':'lab.html?tab='+tab+'&role='+role}"><b>${k}</b><h3>${t}</h3><p>${d}</p></a>`).join('');}
+function buildV2(){const sel=document.getElementById('roleSelect');sel.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');sel.value=role;document.querySelector(".role-panel").open=role!=="all";updateRole();sel.onchange=()=>{role=sel.value;const url=new URL(location.href);if(role==='all')url.searchParams.delete('role');else url.searchParams.set('role',role);try{history.replaceState(null,'',url);}catch{}updateRole();buildGrid();};document.getElementById('projectSearch').oninput=buildGrid;document.getElementById('contextFilter').onchange=buildGrid;document.getElementById('shareRole').onclick=()=>{const url=new URL(location.href);url.hash='work';if(role!=='all')url.searchParams.set('role',role);copyLink(url.href,document.getElementById('shareStatus'),'recruiter');};document.getElementById('skillGrid').innerHTML=COMPETENCIES.map(([title,desc,ids])=>`<article class="v2-skill"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${ids.filter(id=>projectById(id)).map(id=>`<a href="#/p/${id}">${esc(projectById(id).nav)} →</a>`).join('')}</article>`).join('');document.getElementById('labGrid').innerHTML=[['cad','Design','3D CAD Studio','Explore my original CAD assemblies.'],['tools','Calculate','Engineering Toolbox','Quick engineering calculations.'],['impact','Measure','Industrial Impact','Reported results and estimated savings.'],['recruiter','Explore','Smart Recruiter Mode','Find role-relevant projects.']].map(([tab,k,t,d])=>`<a class="v2-labcard" href="${tab==='recruiter'?'?role=automation#work':'lab.html?tab='+tab+'&role='+role}"><b>${k}</b><h3>${t}</h3><p>${d}</p></a>`).join('');}
+function bindHomeAnalytics(){
+  const analytics = window.portfolioAnalytics;
+  if (!analytics) return;
+  const panel = document.querySelector('.role-panel');
+  if (panel.open && !location.hash.startsWith('#/')) {
+    analytics.event('recruiter_mode_open', {engineering_role: role});
+  }
+  panel.querySelector('summary').addEventListener('click', () => {
+    if (!panel.open) analytics.event('recruiter_mode_open', {engineering_role: role});
+  });
+  document.getElementById('roleSelect').addEventListener('change', ({target}) =>
+    analytics.event('recruiter_role_select', {engineering_role: target.value}));
+  document.getElementById('filters').addEventListener('click', ({target}) => {
+    const button = target.closest('button[data-f]');
+    if (button) analytics.event('project_filter', {filter_type: 'discipline', filter_value: button.dataset.f});
+  });
+  document.getElementById('contextFilter').addEventListener('change', ({target}) =>
+    analytics.event('project_filter', {filter_type: 'context', filter_value: target.value}));
+  document.getElementById('viewMode').addEventListener('click', ({target}) => {
+    const button = target.closest('button');
+    if (button) analytics.event('project_layout_select', {layout: button.value});
+  });
+  let searchTimer;
+  document.getElementById('projectSearch').addEventListener('input', ({target}) => {
+    clearTimeout(searchTimer);
+    if (target.value.trim()) searchTimer = setTimeout(() => {
+      if (!home.style.display) analytics.event('project_search', {result_count: document.querySelectorAll('#grid .card').length});
+    }, 650);
+  });
+  const seen = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const {isIntersecting, target} of entries) {
+      if (!isIntersecting || seen.has(target.id)) continue;
+      seen.add(target.id);
+      analytics.event('portfolio_section_view', {section_name: target.id});
+      observer.unobserve(target);
+    }
+  }, {threshold: 0, rootMargin: '0px 0px -35% 0px'});
+  for (const id of ['work', 'about', 'career', 'awards', 'skills', 'lab', 'contact']) {
+    const section = document.getElementById(id);
+    if (!section.hidden) observer.observe(section);
+  }
+}
+
 /* ---------------- start ---------------- */
 if (!PRJ){
   document.body.innerHTML = `<div class="err"><h3>Content files did not load</h3>
@@ -784,6 +885,7 @@ if (!PRJ){
 } else {
   buildHero(); buildV2(); buildFilters(); buildGrid(); buildAbout(); buildContact(); mountSections(); bindViewMode();
   route(); onScroll();
+  bindHomeAnalytics();
   requestAnimationFrame(()=>document.getElementById('heroText').parentElement.classList.add('go'));
 }
 </script>

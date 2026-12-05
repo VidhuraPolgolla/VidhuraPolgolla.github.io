@@ -21,6 +21,10 @@ const CMS_DEFAULTS = {
       "visible": true
     },
     {
+      "id": "awards",
+      "visible": true
+    },
+    {
       "id": "skills",
       "visible": true
     },

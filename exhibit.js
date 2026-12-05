@@ -39,12 +39,15 @@ function mountSections() {
   mountAwardRails();
   mountHeroBackground();
   const main = document.getElementById('home'), nav = document.getElementById('blinks');
-  const labels = {work:'Work',about:'About',career:'Career',skills:'Skills',lab:'Engineering Lab',blog:'Journal',contact:'Contact'};
+  const labels = {work:'Work',about:'About',career:'Experience & education',awards:'Awards & certifications',skills:'Skills',lab:'Engineering Lab',blog:'Journal',contact:'Contact'};
   const overflow = document.createElement('details');
   overflow.className = 'more-nav';
   overflow.innerHTML = '<summary>More</summary><div></div>';
   nav.replaceChildren();
-  CMS.sections.forEach(section => {
+  const sections = CMS.sections.some(section => section.id === 'awards') ? CMS.sections
+    : CMS.sections.flatMap(section => section.id === 'career'
+      ? [section, {id: 'awards', visible: true}] : [section]);
+  sections.forEach(section => {
     let el = document.getElementById(section.id);
     if (section.kind === 'collection' && /^collection-[\w-]+$/.test(section.id)) {
       el = document.createElement('section');
@@ -54,8 +57,9 @@ function mountSections() {
       el.innerHTML = '<div class="sec-head"><h2>'+esc(section.title)+'</h2></div><p class="collection-text">'+esc(section.description)+'</p><div class="collection-links">'+links.map(p=>'<a href="#/p/'+esc(p.id)+'">'+esc(p.nav||p.title)+' ↗</a>').join('')+'</div>';
       labels[section.id] = section.title;
     }
-    if (el) { main.append(el); el.hidden = !section.visible; }
-    if (!section.visible || !labels[section.id]) return;
+    const visible = section.visible && el?.dataset.empty !== 'true';
+    if (el) { main.append(el); el.hidden = !visible; }
+    if (!visible || !labels[section.id]) return;
     const a = document.createElement('a');
     a.className = 'blink';
     a.href = section.id === 'blog' ? '#/blog' : '#' + section.id;

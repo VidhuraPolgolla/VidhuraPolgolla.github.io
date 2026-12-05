@@ -1268,19 +1268,25 @@ const PORTFOLIO_CONTENT = {
         },
         {
           "h": "Education",
-          "rows": [
-            [
-              "BSc.Eng (Hons), Mechanical and Manufacturing Engineering",
-              "University of Ruhuna, 2026"
-            ],
-            [
-              "G.C.E. Advanced Level 2020",
-              "Physics A, Chemistry A, Combined Mathematics B"
-            ],
-            [
-              "St. Sylvester's College, Kandy",
-              "2015 – 2020"
-            ]
+          "timeline": [
+            {
+              "where": "University of Ruhuna",
+              "what": "BSc.Eng. (Hons) in Mechanical and Manufacturing Engineering",
+              "when": "2026",
+              "l": [
+                "Faculty of Engineering"
+              ],
+              "logo": "images/university-of-ruhuna.webp"
+            },
+            {
+              "where": "St. Sylvester’s College, Kandy",
+              "what": "G.C.E. Advanced Level, Physical Science",
+              "when": "2015–2020",
+              "l": [
+                "2020 results: Physics A, Chemistry A, Combined Mathematics B"
+              ],
+              "logo": "images/st-sylvesters-college.webp"
+            }
           ]
         },
         {
@@ -1322,7 +1328,7 @@ const PORTFOLIO_CONTENT = {
           ]
         },
         {
-          "h": "Awards",
+          "h": "Awards & Certifications",
           "l": [
             "CAD Vortex SOLIDWORKS Competition 2026, Champions",
             "Auto Mech PLC Competition 2026, Champions",
@@ -1463,6 +1469,10 @@ const PORTFOLIO_CONTENT = {
       },
       {
         "id": "career",
+        "visible": true
+      },
+      {
+        "id": "awards",
         "visible": true
       },
       {
