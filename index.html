@@ -353,6 +353,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 </style>
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="modern.css"><link rel="stylesheet" href="v4.css">
+<link rel="stylesheet" href="exhibit.css"><script src="exhibit.js"></script>
 <link rel="canonical" href="https://vidhurapolgolla.github.io/"></head>
 <body>
 
@@ -388,7 +389,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
           <a class="btn btn-line" href="Vidhura_Polgolla_CV.pdf" download>Download CV</a>
         </div>
       </div>
-      <div class="hero-stack rise" id="heroPics"></div>
+      <div class="exhibit rise" id="heroPics"></div>
     </div>
   </section>
 
@@ -403,7 +404,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
     </div>
     <details class="role-panel"><summary>Explore by engineering role <span>Recruiter mode</span></summary><div class="v2-role"><div><div class="v2-kicker" style="color:#16668e">Recruiter mode</div><h3>Find projects by role</h3><label class="v2-control">Engineering discipline<select id="roleSelect"></select></label></div><div><h3 id="roleTitle"></h3><p id="roleDesc"></p><div class="chips" id="roleSkills"></div><div class="v2-actions"><button class="v2-btn" id="shareRole">Copy role link</button><span id="shareStatus" role="status" class="v2-muted"></span></div></div></div></details>
     <div class="v2-search"><label class="v2-control">Search projects<input id="projectSearch" type="search" placeholder="Search tools, projects or skills"></label><label class="v2-control">Project context<select id="contextFilter"><option>All contexts</option><option>Industrial</option><option>Academic</option><option>Freelance</option><option>Personal</option><option>Other</option></select></label></div>
-    <div class="filters" id="filters" aria-label="Engineering discipline"></div><p id="projectCount" class="v2-count" role="status"></p>
+    <div class="filters" id="filters" aria-label="Engineering discipline"></div><div class="project-controls"><p id="projectCount" class="v2-count" role="status"></p><div id="viewMode" aria-label="Project view" role="group"><button value="grid">Grid</button><button value="list">List</button></div></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -416,7 +417,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 
   <section id="career" class="shell"><div class="sec-head"><h2>Career timeline</h2><p>Professional experience and milestones.</p></div><div id="careerBody"></div></section>
   <section id="skills" class="shell"><div class="sec-head"><h2>Technical competencies</h2><p>Engineering capabilities connected to project evidence.</p></div><div class="v2-skillgrid" id="skillGrid"></div></section>
-  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><div class="v2-kicker">Portfolio V4.3</div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
+  <section id="lab" class="v2-feature"><div class="shell"><div class="sec-head"><div><h2>Engineering Lab</h2></div><p>Original 3D models, engineering tools and industrial impact.</p></div><div class="v2-labgrid" id="labGrid"></div></div></section>
   <section id="contact">
     <div class="shell">
       <div class="sec-head"><h2>Get in touch</h2>
@@ -438,7 +439,7 @@ footer{background:var(--graphite);border-top:1px solid var(--line-dk);color:#6E7
 <footer>
   <div class="foot">
     <div>Vidhura Polgolla, Mechanical &amp; Manufacturing Engineering, University of Ruhuna</div>
-    <div>Dambulla, Sri Lanka · Portfolio V4.3</div>
+    <div>Dambulla, Sri Lanka</div>
   </div>
 </footer>
 
@@ -493,19 +494,15 @@ function ytId(s){
 /* ---------------- hero ---------------- */
 function buildHero(){
   const profile=PROFILE;
-  document.querySelector(".name").textContent=profile.name;document.querySelector(".eyebrow").textContent=profile.title;document.querySelector(".mark").lastChild.textContent=profile.name.toUpperCase();document.querySelector(".foot>div:first-child").textContent=profile.footer;document.querySelector(".foot>div:last-child").textContent=profile.footerLocation+" · Portfolio V4.3";
+  document.querySelector('.name').textContent = profile.name;
+  document.querySelector(".eyebrow").textContent=profile.title;document.querySelector(".mark").lastChild.textContent=profile.name.toUpperCase();document.querySelector(".foot>div:first-child").textContent=profile.footer;document.querySelector(".foot>div:last-child").textContent=profile.footerLocation;
   document.querySelector(".hero-role").textContent=profile.headline;document.querySelector(".hero-p").textContent=profile.summary;const status=document.querySelector(".v2-heroavailable");
   const statusText=profile.availabilityText??(profile.available?'Open to engineering opportunities':'');
   status.textContent=statusText.trim()?'● '+statusText.trim():'';status.hidden=!statusText.trim();
   const contactNote=document.querySelector('#contact .sec-head p');
   contactNote.textContent=profile.contactNote??(profile.available?'Available now for design, automation, production and maintenance engineering roles, in Sri Lanka or abroad.':'Connect with me for professional enquiries.');contactNote.hidden=!contactNote.textContent.trim();
   const selected = profile.heroProjects??['glove','boxmachine'];
-  const pics = [...new Set(selected.filter(Boolean))].map(id=>PRJ.find(p=>p.id===id)?.hero).filter(h=>h?.src);
-  const a = pics[0], b = pics[1];
-  document.getElementById('heroPics').innerHTML =
-    (a ? `<img class="hs1 ${dia(a)}" src="${esc(a.src)}" alt="${esc(a.cap||'Featured project')}">` : '') +
-    (b && b !== a ? `<img class="hs2 ${dia(b)}" src="${esc(b.src)}" alt="${esc(b.cap||'Featured project')}">` : '');
-
+  mountShowcase(selected);
   const stats = [
     [PRJ.length, 'engineering projects'],
     ...profile.stats,
@@ -577,7 +574,7 @@ function buildAbout(){
   const prose = all.filter(b => !b.chips);
   const skills = all.filter(b => b.chips);
   document.getElementById('aboutBody').innerHTML =
-    `<div><div class="portrait"><img src="images/portrait.jpg" alt="Vidhura Polgolla"></div>
+    `<div><div class="portrait"><img src="images/portrait.jpg" alt="${esc(PROFILE.name)}"></div>
       ${ab.lead?`<p class="about-lead">${esc(ab.lead)}</p>`:''}${blocks(prose)}</div>
      <div class="about-side">${blocks(skills)}</div>`;
 }
@@ -762,7 +759,7 @@ function onScroll(){
   bar.classList.toggle('solid', window.scrollY > 40 || detail.classList.contains('on'));
   if (detail.classList.contains('on')) return;
   let at='';
-  ['work','about','career','skills','lab','contact'].forEach(id=>{
+  Array.from(home.querySelectorAll('section[id]'), el=>el.id).forEach(id=>{
     const el=document.getElementById(id);
     if(el && !el.hidden && el.getBoundingClientRect().top <= 140) at=id;
   });
@@ -774,8 +771,7 @@ window.addEventListener('scroll',onScroll,{passive:true});
 /* ---------------- V2 recruiter and lab navigation ---------------- */
 async function copyLink(url, target){try{await navigator.clipboard.writeText(url);target.textContent='Link copied.';}catch{target.textContent=url;}}
 function updateRole(){const r=ROLES[role];document.getElementById('roleTitle').textContent=r.name;document.getElementById('roleDesc').textContent=r.desc;document.getElementById('roleSkills').innerHTML=r.skills.map(t=>`<span class="chip">${esc(t)}</span>`).join('');document.querySelectorAll('#labGrid a[href^="lab.html"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('role',role);a.href=u.href;});}
-function buildV2(){const sel=document.getElementById('roleSelect');sel.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');sel.value=role;document.querySelector(".role-panel").open=role!=="all";updateRole();sel.onchange=()=>{role=sel.value;const url=new URL(location.href);if(role==='all')url.searchParams.delete('role');else url.searchParams.set('role',role);try{history.replaceState(null,'',url);}catch{}updateRole();buildGrid();};document.getElementById('projectSearch').oninput=buildGrid;document.getElementById('contextFilter').onchange=buildGrid;document.getElementById('shareRole').onclick=()=>{const url=new URL(location.href);url.hash='work';if(role!=='all')url.searchParams.set('role',role);copyLink(url.href,document.getElementById('shareStatus'));};document.getElementById('skillGrid').innerHTML=COMPETENCIES.map(([title,desc,ids])=>`<article class="v2-skill"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${ids.filter(id=>projectById(id)).map(id=>`<a href="#/p/${id}">${esc(projectById(id).nav)} →</a>`).join('')}</article>`).join('');document.getElementById('labGrid').innerHTML=[['cad','01 / DESIGN','3D CAD Studio','Explore my original CAD assemblies.'],['tools','02 / CALCULATE','Engineering Toolbox','Quick engineering calculations.'],['impact','03 / MEASURE','Industrial Impact','Reported results and estimated savings.'],['recruiter','04 / EXPLORE','Smart Recruiter Mode','Find role-relevant projects.']].map(([tab,k,t,d])=>`<a class="v2-labcard" href="${tab==='recruiter'?'?role=automation#work':'lab.html?tab='+tab+'&role='+role}"><b>${k}</b><h3>${t}</h3><p>${d}</p></a>`).join('');}
-function applyLayout(){const main=document.getElementById('home'),nav=document.getElementById('blinks');let defs=CMS.sections;for(const item of defs){const el=document.getElementById(item.id);if(!el)continue;main.append(el);el.hidden=!item.visible;}const labels={work:'Work',about:'About',career:'Career',skills:'Skills',lab:'Engineering Lab',blog:'Blog',contact:'Contact'};nav.innerHTML=defs.filter(x=>x.visible&&labels[x.id]).map(x=>`<a class="blink" href="${x.id==='blog'?'#/blog':'#'+x.id}">${labels[x.id]}</a>`).join('');document.querySelector('.hero-cta a[href="#work"]').hidden=!defs.some(x=>x.id==='work'&&x.visible);}
+function buildV2(){const sel=document.getElementById('roleSelect');sel.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');sel.value=role;document.querySelector(".role-panel").open=role!=="all";updateRole();sel.onchange=()=>{role=sel.value;const url=new URL(location.href);if(role==='all')url.searchParams.delete('role');else url.searchParams.set('role',role);try{history.replaceState(null,'',url);}catch{}updateRole();buildGrid();};document.getElementById('projectSearch').oninput=buildGrid;document.getElementById('contextFilter').onchange=buildGrid;document.getElementById('shareRole').onclick=()=>{const url=new URL(location.href);url.hash='work';if(role!=='all')url.searchParams.set('role',role);copyLink(url.href,document.getElementById('shareStatus'));};document.getElementById('skillGrid').innerHTML=COMPETENCIES.map(([title,desc,ids])=>`<article class="v2-skill"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${ids.filter(id=>projectById(id)).map(id=>`<a href="#/p/${id}">${esc(projectById(id).nav)} →</a>`).join('')}</article>`).join('');document.getElementById('labGrid').innerHTML=[['cad','Design','3D CAD Studio','Explore my original CAD assemblies.'],['tools','Calculate','Engineering Toolbox','Quick engineering calculations.'],['impact','Measure','Industrial Impact','Reported results and estimated savings.'],['recruiter','Explore','Smart Recruiter Mode','Find role-relevant projects.']].map(([tab,k,t,d])=>`<a class="v2-labcard" href="${tab==='recruiter'?'?role=automation#work':'lab.html?tab='+tab+'&role='+role}"><b>${k}</b><h3>${t}</h3><p>${d}</p></a>`).join('');}
 /* ---------------- start ---------------- */
 if (!PRJ){
   document.body.innerHTML = `<div class="err"><h3>Content files did not load</h3>
@@ -783,7 +779,7 @@ if (!PRJ){
     in the same folder as <code>index.html</code>, plus the <code>images</code> folder.</p>
     <p>Use the visual Project Manager to update content.</p></div>`;
 } else {
-  buildHero(); buildV2(); buildFilters(); buildGrid(); buildAbout(); buildContact(); applyLayout();
+  buildHero(); buildV2(); buildFilters(); buildGrid(); buildAbout(); buildContact(); mountSections(); bindViewMode();
   route(); onScroll();
   requestAnimationFrame(()=>document.getElementById('heroText').parentElement.classList.add('go'));
 }

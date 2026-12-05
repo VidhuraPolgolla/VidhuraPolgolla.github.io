@@ -1395,6 +1395,7 @@ const PORTFOLIO_CONTENT = {
     "availabilityText": "Open to engineering opportunities",
     "contactNote": "Available now for design, automation, production and maintenance engineering roles, in Sri Lanka or abroad."
   },
+  "blogPosts": [],
   "settings": {
     "sections": [
       {
@@ -1427,7 +1428,7 @@ const PORTFOLIO_CONTENT = {
       },
       {
         "id": "blog",
-        "visible": true
+        "visible": false
       },
       {
         "id": "contact",
@@ -1582,56 +1583,5 @@ const PORTFOLIO_CONTENT = {
   "cadIds": [
     "cartesian",
     "boxmachine"
-  ],
-  "blogPosts": [
-    {
-      "id": "post-mx9jw21l-5fn2u",
-      "title": "zdsfsdfzdf",
-      "summary": "dfzssfsd",
-      "category": "fszsdsf",
-      "date": "2026-12-01",
-      "tags": [
-        "fsdfZds"
-      ],
-      "blocks": [
-        {
-          "type": "text",
-          "text": "afsadfdsfsdfs"
-        }
-      ],
-      "cover": "",
-      "coverAlt": "",
-      "visibility": "Published",
-      "featured": false
-    },
-    {
-      "id": "sample-blog-post",
-      "title": "Sample blog post — preview only",
-      "summary": "A demonstration of the blog layout. Replace this with your own article before publishing.",
-      "category": "Sample",
-      "date": "",
-      "tags": [
-        "Demo"
-      ],
-      "cover": "",
-      "coverAlt": "",
-      "visibility": "Published",
-      "featured": false,
-      "blocks": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/live/9yoAj4hkVqg?si=cs72XcwWvSxXueIr",
-          "caption": "aS"
-        },
-        {
-          "type": "text",
-          "text": "Use the Blog editASDFASor to write your own article, add a cover image, and choose when to publish it."
-        },
-        {
-          "type": "text",
-          "text": "This is a test article, not a real engineering achievement or personal experience."
-        }
-      ]
-    }
   ]
 };
