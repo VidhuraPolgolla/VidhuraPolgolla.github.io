@@ -1249,7 +1249,8 @@ const PORTFOLIO_CONTENT = {
                 "Developed and modified PLC and HMI control systems across Mitsubishi, Siemens and Allen-Bradley platforms",
                 "Executed control panel wiring and instrumentation integration",
                 "Applied TPM, RBM, CBM, Lean, TQM and 5S practices to equipment reliability"
-              ]
+              ],
+              "logo": "images/profile-1796489188588-qgrij-hemas-consumer-brands-scaled.jpg"
             },
             {
               "when": "May – Aug 2024",
@@ -1260,7 +1261,8 @@ const PORTFOLIO_CONTENT = {
                 "Diagnosed pneumatic and electromechanical faults on live production lines",
                 "Designed a vibrating conveyor for spice application and an air-entrapment reduction mechanism",
                 "Managed maintenance planning and inventory control in SAP ERP"
-              ]
+              ],
+              "logo": "images/profile-1796489194582-2c1ac-cbl-group-logo-png-seeklogo-487057.png"
             }
           ]
         },
@@ -1327,6 +1329,13 @@ const PORTFOLIO_CONTENT = {
             "Lean Six Sigma Yellow Belt Certification, MF Treinamentos",
             "Highest weekly Kaizen score, cream filling line synchronization, Hemas 2025",
             "LABSA automation: record Kaizen score at the time, later surpassed in 2025"
+          ],
+          "logos": [
+            "images/about-1796489543174-0el3q-mmess.png",
+            "images/about-1796489550121-7pmme-mmess.png",
+            "images/about-1796489488448-vpurn-oip.webp",
+            "images/about-1796489374920-i45p0-hemas-consumer-brands-scaled.jpg",
+            "images/about-1796489366500-vu5uq-hemas-consumer-brands-scaled.jpg"
           ]
         },
         {
