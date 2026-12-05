@@ -1428,7 +1428,7 @@ const PORTFOLIO_CONTENT = {
           "text": "In the key deduction scene, the detective cracks the scientist's combination lock by linking everyday observations to the First Law of Thermodynamics, which states that energy cannot be created or destroyed, only transformed from one form to another. Starting with fuel combusting inside a car engine (chemical to mechanical energy), the clues move to a roadside drummer striking a drum kit (mechanical to sound energy), a microphone capturing the beat (sound to electrical energy), and colorful stage lights illuminating in sync (electrical to light energy). Building this narrative taught me that translating abstract equations into relatable visual storytelling makes engineering concepts far easier to grasp and remember."
         }
       ],
-      "cover": "images/blog-1796455396838-99kak-maxresdefault.webp",
+      "cover": "images/blog-1796455908514-052ec-tsc.webp",
       "coverAlt": "The Secret Code Cover",
       "visibility": "Published",
       "featured": true
