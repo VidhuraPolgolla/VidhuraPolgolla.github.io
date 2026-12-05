@@ -1250,7 +1250,7 @@ const PORTFOLIO_CONTENT = {
                 "Executed control panel wiring and instrumentation integration",
                 "Applied TPM, RBM, CBM, Lean, TQM and 5S practices to equipment reliability"
               ],
-              "logo": "images/profile-1796489188588-qgrij-hemas-consumer-brands-scaled.jpg"
+              "logo": "images/profile-1796490111093-pjyd0-hcb.jpg"
             },
             {
               "when": "May – Aug 2024",
