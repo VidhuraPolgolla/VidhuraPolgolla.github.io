@@ -1395,7 +1395,45 @@ const PORTFOLIO_CONTENT = {
     "availabilityText": "Open to engineering opportunities",
     "contactNote": "Available now for design, automation, production and maintenance engineering roles, in Sri Lanka or abroad."
   },
-  "blogPosts": [],
+  "blogPosts": [
+    {
+      "id": "post-mxa2qogb-34dmg",
+      "title": "Cracking the First Law of Thermodynamics: \"The Secret Code\"",
+      "summary": "A detective-style mystery short film created for a first-year engineering assignment at the University of Ruhuna, illustrating everyday energy conversions and the conservation of energy.",
+      "category": "Engineering & Creative Media",
+      "date": "2023-01-02",
+      "tags": [
+        "Thermodynamics",
+        "First Law of Thermodynamics",
+        "Energy Conversion",
+        "Short Film",
+        "University of Ruhuna"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One of the standout moments of my first year in Mechanical and Manufacturing Engineering at the University of Ruhuna was turning core engineering theory into a short film. For our assignment on the practical applications of the first law of thermodynamics, my team and I created \"The Secret Code,\" a detective-style mystery built around decoding a scientist's safe lock. I collaborated with teammates Thasmitha Thiruchelvam, Sanjana Fernando, Kuhajan Vanniyasingam, and Ruchira Lakshan under the guidance of Dr. Thilini De Silva to brainstorm, film, and edit the story."
+        },
+        {
+          "type": "youtube",
+          "url": "https://youtu.be/S1nLwZ2Rdu4",
+          "caption": " The Secret Code - A short movie about Applications of the First Law of Thermodynamics"
+        },
+        {
+          "type": "heading",
+          "text": "What the film illustrates"
+        },
+        {
+          "type": "text",
+          "text": "In the key deduction scene, the detective cracks the scientist's combination lock by linking everyday observations to the First Law of Thermodynamics, which states that energy cannot be created or destroyed, only transformed from one form to another. Starting with fuel combusting inside a car engine (chemical to mechanical energy), the clues move to a roadside drummer striking a drum kit (mechanical to sound energy), a microphone capturing the beat (sound to electrical energy), and colorful stage lights illuminating in sync (electrical to light energy). Building this narrative taught me that translating abstract equations into relatable visual storytelling makes engineering concepts far easier to grasp and remember."
+        }
+      ],
+      "cover": "images/blog-1796455396838-99kak-maxresdefault.webp",
+      "coverAlt": "The Secret Code Cover",
+      "visibility": "Published",
+      "featured": true
+    }
+  ],
   "settings": {
     "sections": [
       {
@@ -1428,7 +1466,7 @@ const PORTFOLIO_CONTENT = {
       },
       {
         "id": "blog",
-        "visible": false
+        "visible": true
       },
       {
         "id": "contact",
