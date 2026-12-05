@@ -36,6 +36,7 @@ function mountShowcase(selectedIds) {
 }
 
 function mountSections() {
+  mountAwardRails();
   const main = document.getElementById('home'), nav = document.getElementById('blinks');
   const labels = {work:'Work',about:'About',career:'Career',skills:'Skills',lab:'Engineering Lab',blog:'Journal',contact:'Contact'};
   const overflow = document.createElement('details');
@@ -83,4 +84,63 @@ function bindViewMode() {
     choose(button.value);
     try { localStorage.setItem('portfolio-project-view',button.value); } catch {}
   });
+}
+
+function mountAwardRails() {
+  const about = document.getElementById('aboutBody');
+  for (const heading of about.querySelectorAll('.blk > h3')) {
+    const block = heading.parentElement;
+    const list = block.querySelector(':scope > ul');
+    if (!/award|certificat|credential/i.test(heading.textContent) || !list?.children.length) continue;
+    about.after(block);
+    block.classList.add('award-rail');
+    list.tabIndex = 0;
+    list.setAttribute('aria-label', heading.textContent);
+    if (list.children.length === 1) continue;
+    const controls = document.createElement('div');
+    controls.className = 'award-controls';
+    block.insertBefore(controls, list);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reduce.matches;
+    let timer;
+    let visible = false;
+    function move(direction) {
+      const positions = Array.from(list.children, item => item.offsetLeft - list.firstElementChild.offsetLeft);
+      const max = list.scrollWidth - list.clientWidth;
+      const target = direction > 0
+        ? (list.scrollLeft >= max - 3 ? 0 : positions.find(x => x > list.scrollLeft + 3) ?? max)
+        : (list.scrollLeft <= 3 ? max : positions.reverse().find(x => x < list.scrollLeft - 3) ?? 0);
+      list.scrollTo({left: target, behavior: reduce.matches ? 'auto' : 'smooth'});
+    }
+    function button(label, symbol, action) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.setAttribute('aria-label', label);
+      el.textContent = symbol;
+      el.onclick = action;
+      controls.append(el);
+      return el;
+    }
+    function refresh() {
+      clearInterval(timer);
+      controls.hidden = list.scrollWidth <= list.clientWidth + 2;
+      play.textContent = paused ? 'Play' : 'Pause';
+      play.setAttribute('aria-label', play.textContent + ' automatic scrolling');
+      if (!paused && visible && !document.hidden && !controls.hidden && !block.matches(':hover, :focus-within')) {
+        timer = setInterval(() => move(1), 4800);
+      }
+    }
+    button('Previous card', '←', () => move(-1));
+    const play = button('Pause automatic scrolling', 'Pause', () => { paused = !paused; refresh(); });
+    button('Next card', '→', () => move(1));
+    list.addEventListener('touchstart', () => { paused = true; refresh(); }, {passive:true});
+    for (const event of ['mouseenter','mouseleave','focusin','focusout']) {
+      block.addEventListener(event, () => requestAnimationFrame(refresh));
+    }
+    document.addEventListener('visibilitychange', refresh);
+    reduce.addEventListener('change', () => { paused = reduce.matches; refresh(); });
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; refresh(); }).observe(list);
+    new ResizeObserver(refresh).observe(list);
+    refresh();
+  }
 }
