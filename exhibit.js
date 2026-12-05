@@ -37,6 +37,7 @@ function mountShowcase(selectedIds) {
 
 function mountSections() {
   mountAwardRails();
+  mountHeroBackground();
   const main = document.getElementById('home'), nav = document.getElementById('blinks');
   const labels = {work:'Work',about:'About',career:'Career',skills:'Skills',lab:'Engineering Lab',blog:'Journal',contact:'Contact'};
   const overflow = document.createElement('details');
@@ -88,59 +89,112 @@ function bindViewMode() {
 
 function mountAwardRails() {
   const about = document.getElementById('aboutBody');
-  for (const heading of about.querySelectorAll('.blk > h3')) {
-    const block = heading.parentElement;
+  let anchor = about;
+  for (const block of about.querySelectorAll('.blk')) {
+    const heading = block.querySelector('h3');
     const list = block.querySelector(':scope > ul');
-    if (!/award|certificat|credential/i.test(heading.textContent) || !list?.children.length) continue;
-    about.after(block);
+    if (!block.hasAttribute('data-awards') || !list?.children.length) continue;
+    anchor.after(block);
+    anchor = block;
     block.classList.add('award-rail');
+    if (list.children.length < 2) continue;
     list.tabIndex = 0;
-    list.setAttribute('aria-label', heading.textContent);
-    if (list.children.length === 1) continue;
-    const controls = document.createElement('div');
-    controls.className = 'award-controls';
-    block.insertBefore(controls, list);
+    list.setAttribute('aria-label', heading?.textContent || 'Awards');
+    const originals = Array.from(list.children);
+    originals.forEach((card,i) => card.classList.toggle('award-pink', i % 2 === 1));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = reduce.matches;
-    let timer;
-    let visible = false;
-    function move(direction) {
-      const positions = Array.from(list.children, item => item.offsetLeft - list.firstElementChild.offsetLeft);
-      const max = list.scrollWidth - list.clientWidth;
-      const target = direction > 0
-        ? (list.scrollLeft >= max - 3 ? 0 : positions.find(x => x > list.scrollLeft + 3) ?? max)
-        : (list.scrollLeft <= 3 ? max : positions.reverse().find(x => x < list.scrollLeft - 3) ?? 0);
-      list.scrollTo({left: target, behavior: reduce.matches ? 'auto' : 'smooth'});
+    const control = document.createElement('button');
+    control.className = 'award-toggle';
+    control.type = 'button';
+    block.insertBefore(control, list);
+    let paused = reduce.matches, visible = false, touching = false;
+    let period = 0, frame = 0, lastTime = 0, offset = 0;
+    function layout() {
+      list.querySelectorAll('[data-copy]').forEach(el => el.remove());
+      const last = originals[originals.length - 1];
+      period = last.offsetLeft - originals[0].offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(list).columnGap);
+      if (!list.clientWidth || !period) return;
+      const copies = Math.ceil(list.clientWidth / period) + 1;
+      for (let i = 0; i < copies; i++) {
+        for (const card of originals) {
+          const copy = card.cloneNode(true);
+          copy.dataset.copy = '';
+          copy.setAttribute('aria-hidden', 'true');
+          list.append(copy);
+        }
+      }
+      list.scrollLeft = offset % period;
     }
-    function button(label, symbol, action) {
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.setAttribute('aria-label', label);
-      el.textContent = symbol;
-      el.onclick = action;
-      controls.append(el);
-      return el;
+    function tick(time) {
+      if (lastTime) offset = (offset + Math.min(time - lastTime, 80) * .032) % period;
+      list.scrollLeft = offset;
+      lastTime = time;
+      frame = requestAnimationFrame(tick);
     }
-    function refresh() {
-      clearInterval(timer);
-      controls.hidden = list.scrollWidth <= list.clientWidth + 2;
-      play.textContent = paused ? 'Play' : 'Pause';
-      play.setAttribute('aria-label', play.textContent + ' automatic scrolling');
-      if (!paused && visible && !document.hidden && !controls.hidden && !block.matches(':hover, :focus-within')) {
-        timer = setInterval(() => move(1), 4800);
+    function sync() {
+      cancelAnimationFrame(frame);
+      lastTime = 0;
+      control.textContent = paused ? 'Play' : 'Pause';
+      control.setAttribute('aria-label', control.textContent + ' award scrolling');
+      if (visible && !paused && !touching && !document.hidden && period) {
+        offset = list.scrollLeft % period;
+        frame = requestAnimationFrame(tick);
       }
     }
-    button('Previous card', '←', () => move(-1));
-    const play = button('Pause automatic scrolling', 'Pause', () => { paused = !paused; refresh(); });
-    button('Next card', '→', () => move(1));
-    list.addEventListener('touchstart', () => { paused = true; refresh(); }, {passive:true});
-    for (const event of ['mouseenter','mouseleave','focusin','focusout']) {
-      block.addEventListener(event, () => requestAnimationFrame(refresh));
-    }
-    document.addEventListener('visibilitychange', refresh);
-    reduce.addEventListener('change', () => { paused = reduce.matches; refresh(); });
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; refresh(); }).observe(list);
-    new ResizeObserver(refresh).observe(list);
-    refresh();
+    control.onclick = () => { paused = !paused; sync(); };
+    list.addEventListener('pointerdown', () => { touching = true; sync(); });
+    function release() { if (touching) { touching = false; sync(); } }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    list.addEventListener('keydown', e => {
+      if (['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) { paused = true; sync(); }
+    });
+    reduce.addEventListener('change', () => { paused = reduce.matches; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    new ResizeObserver(() => { layout(); sync(); }).observe(list);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(list);
+    layout(); sync();
   }
+}
+
+function mountHeroBackground() {
+  const background = PROFILE.heroBackground;
+  const hero = document.getElementById('hero');
+  if (!background?.src || hero.hidden) return;
+  const video = background.kind === 'video';
+  if (!video && background.kind !== 'image') return;
+  const media = document.createElement(video ? 'video' : 'img');
+  media.className = 'hero-background';
+  media.setAttribute('aria-hidden', 'true');
+  if (!video) {
+    media.alt = '';
+    media.decoding = 'async';
+    media.onerror = () => media.remove();
+    media.src = background.src;
+    hero.prepend(media);
+    return;
+  }
+  media.muted = true;
+  media.loop = true;
+  media.playsInline = true;
+  media.preload = 'none';
+  hero.prepend(media);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  function sync() {
+    if (!visible || reduced.matches || document.hidden) { media.pause(); return; }
+    if (!media.hasAttribute('src')) {
+      if (background.previewToken) {
+        media.dataset.previewToken = background.src;
+        return;
+      }
+      media.src = background.src;
+    }
+    media.play().catch(() => {});
+  }
+  media.addEventListener('loadeddata', () => { media.classList.add('ready'); sync(); });
+  media.addEventListener('error', () => media.classList.remove('ready'));
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
 }

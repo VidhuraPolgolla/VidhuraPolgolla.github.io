@@ -545,19 +545,22 @@ function buildGrid(){
 }
 
 /* ---------------- blocks (shared) ---------------- */
+function entryLogo(path) {
+  return path ? '<img class="entry-logo" loading="lazy" width="54" height="54" alt="" src="'+esc(path)+'">' : '';
+}
 function blocks(list, cls){
   return (list||[]).map(b => {
     let h = '';
     if (b.p) h += b.p.map(t=>`<p>${esc(t)}</p>`).join('');
-    if (b.l) h += '<ul>'+b.l.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>';
+    if (b.l) h += '<ul>'+b.l.map((t,i)=>`<li>${entryLogo(b.logos?.[i])}${esc(t)}</li>`).join('')+'</ul>';
     if (b.chips) h += '<div class="chips">'+b.chips.map(t=>`<span class="chip">${esc(t)}</span>`).join('')+'</div>';
     if (b.rows) h += '<div class="rows">'+b.rows.map(r=>
       `<div class="row"><div class="rl">${esc(r[0])}</div><div class="rv">${esc(r[1])}</div></div>`).join('')+'</div>';
     if (b.timeline) h += '<div class="tl">'+b.timeline.map(t=>
-      `<div class="tlitem"><div class="tw">${esc(t.when)}</div><div class="tt">${esc(t.what)}</div>
+      `<div class="tlitem">${entryLogo(t.logo)}<div class="tw">${esc(t.when)}</div><div class="tt">${esc(t.what)}</div>
        <div class="tp">${esc(t.where)}</div>`+
       (t.l?'<ul>'+t.l.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'')+`</div>`).join('')+'</div>';
-    return `<div class="${cls||'blk'}">${b.h?`<h3>${esc(b.h)}</h3>`:''}${h}</div>`;
+    return `<div class="${cls||'blk'}" ${(b.logos || /award|certificat|credential/i.test(b.h||'')) ? 'data-awards' : ''}>${b.h?`<h3>${esc(b.h)}</h3>`:''}${h}</div>`;
   }).join('');
 }
 
