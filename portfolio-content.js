@@ -1241,6 +1241,15 @@ const PORTFOLIO_CONTENT = {
           "h": "Experience",
           "timeline": [
             {
+              "when": "Dec 2026 – Present",
+              "what": "Temporary Instructor",
+              "where": "Department of Mechanical and Manufacturing Engineering, University of Ruhuna",
+              "l": [
+                "Contributing to undergraduate teaching and academic activities within the Department of Mechanical and Manufacturing Engineering."
+              ],
+              "logo": "images/profile-1797570820178-09gc5-whatsapp-image-2026-08-23-at-16-24-50.jpeg"
+            },
+            {
               "when": "Aug – Nov 2025",
               "what": "Intern, Automation Engineer",
               "where": "Hemas Consumer Brands",
